@@ -301,6 +301,23 @@ module.exports = function(grunt) {
     }
   });
 
+  // Link the scripts and stylesheets with a hash of their content, so that no cache serves an old one with a new page
+  grunt.registerTask('hashLinks', function() {
+    var crypto = require('crypto'),
+        page = 'dist/vrij-loon.html',
+        count = 0,
+        html = grunt.file.read(page).replace(/(src|href)="((?:js|css)\/[^"?]+)"/g, function(match, attribute, file) {
+            var content = grunt.file.read('dist/' + file, { encoding: null }),
+                hash = crypto.createHash('sha256').update(content).digest('hex').substr(0, 8);
+            count++;
+            return attribute + '="' + file + '?v=' + hash + '"';
+        });
+
+    if(!count) grunt.fail.warn('No scripts or stylesheets found in ' + page);
+    grunt.file.write(page, html);
+    grunt.log.ok(count + ' links hashed');
+  });
+
   grunt.registerTask('build', ['useminPrepare',
                                  'copy',
                                  'concat',
@@ -310,6 +327,7 @@ module.exports = function(grunt) {
                                  'embedFonts',
                                  'replace:version',
                                  'replace:build',
+                                 'hashLinks',
                                  'htmlmin:dist',
                                  'htmlmin:distSingle',
                                  'embedZippedPrepare',
