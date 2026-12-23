@@ -53,7 +53,7 @@
         }else if(aow === 2 || aow === true) {
             return 'in';
         }
-        API.log('Onbekende waarde voor aow parameter: ' + aow);
+        API.log('Onbekende waarde voor AOW-parameter: ' + aow);
 
     }
 
@@ -66,6 +66,10 @@
             str = '0' + str;
         }
         return str;
+    }
+
+    function hoofdletter(s) {
+        return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
     function bereken(bedrag, tarief) {
@@ -111,7 +115,7 @@
         return Math.round(value * 100) / 100;
     }
 
-    // This is to avoid 1 cent fluctuations between adjacent months
+    // This is to avoid 1-cent fluctuations between adjacent months
     function roundSmallDifference(a, b) {
         // Max difference is 0.5 cent * 12 months, i.e. 0.06
         return b && Math.abs(a - b) < 0.06 ? b : a;
@@ -204,27 +208,27 @@
             var loonVoorIB = loonInGeld + loonInNatura;
             var basisLoonWV = loonVoorIB;
             // Aanname: Tabel 11, maximumpremieloon, kolom "maand" == kolom "jaar" / 12.
-            // TODO: wordt december bonus ook op de max zvw bijdrage per maand afgetopt of niet?
+            // TODO: wordt de decemberbonus ook op het maximale bijdrage-inkomen voor de Zvw per maand afgetopt of niet?
             if (loonVoorIB > this.premieZvw.maxBijdrageInkomen / 12 && maand < 12) {
                 basisLoonWV = this.premieZvw.maxBijdrageInkomen / 12;
             }
             if (cumulatieven.kolom12 + basisLoonWV > this.premieZvw.maxBijdrageInkomen) {
                 basisLoonWV = this.premieZvw.maxBijdrageInkomen - cumulatieven.kolom12;
             }
-            // Bereken het loon voor de werknemersverzekeringen, rekenind houdend met het maximum rekenbedrag
+            // Bereken het loon voor de werknemersverzekeringen, rekening houdend met het maximale rekenbedrag
             // TODO: dit ondersteunen we helaas (nog) niet
             var loonVoorWV = inkomstenverhouding.codeLoon == 17 ? 0 : basisLoonWV;
 
-            // Bereikt de werknemer dit jaar de AOW leeftijd?
-            // TODO: we ondersteunen (vooralsnog) alleen een leeftijd jonger dan AOW
+            // Bereikt de werknemer dit jaar de AOW-leeftijd?
+            // TODO: we ondersteunen (vooralsnog) alleen werknemers onder de AOW-leeftijd
             var leeftijdEindeJaar = this.kalenderJaar - werknemer.geboorteDatum.substr(0,4),
                 aowParameter = leeftijdEindeJaar > this.aowLeeftijd[0] ? 'voor' : (leeftijdEindeJaar == this.aowLeeftijd[0] ? 'in' : 'niet');
 
-            // Over hoeveel maanden kunnen we het verwachtArbeidsInkomen berekenen
+            // Over hoeveel maanden kunnen we het verwachte arbeidsinkomen berekenen?
             var rekenMaandenInJaar = (13 - maand) + voorgaandeLoonstaten.length;
-            // Het verwachte arbeidsinkomen gebruiken we om de juiste arbeidsKortingen toe te passen
-            // Als we minder dan 12 voorgaande loonstaten hebben corrigeren we hiervoor met het huidige salaris
-            // Op deze manier zal het minder snel voorkomen dat je te veel arbeidsKorting krijgt
+            // Het verwachte arbeidsinkomen gebruiken we om de juiste arbeidskortingen toe te passen
+            // Als we minder dan 12 voorgaande loonstaten hebben, corrigeren we hiervoor met het huidige salaris
+            // Op deze manier zal het minder snel voorkomen dat je te veel arbeidskorting krijgt
             var verwachtArbeidsInkomen = cumulatieven.kolom3 + cumulatieven.kolom4 + cumulatieven.kolom5;
             verwachtArbeidsInkomen += (13 - maand + 12 - rekenMaandenInJaar) * (salaris + loonInNatura) + bonus;
 
@@ -234,7 +238,7 @@
             var loonbelasting = floorCents(Math.max(0, loonbelastingJaar - cumulatieven.loonbelasting) / (13 - maand));
             loonbelasting = roundSmallDifference(loonbelasting, voorgaandeLoonstaat && voorgaandeLoonstaat.loonbelasting);
 
-            // Bereken de Zvw premie, rekening houdend met het maximale bijdrage inkomen
+            // Bereken de Zvw-premie, rekening houdend met het maximale bijdrage-inkomen
             // kolom16
             var premieZvw = null, loonVoorZvw = null;
             if(this.codes.codeZvw[inkomstenverhouding.codeZvw].match(/wel/i)) {
@@ -246,7 +250,7 @@
                 }
             }
 
-            // Bereken de arbeidsKorting indien van toepassing
+            // Bereken de loonheffingskorting en de arbeidskorting indien van toepassing
             // kolom18
             var loonheffingsKorting = 0;
             var arbeidsKorting = 0;
@@ -261,7 +265,7 @@
                 arbeidsKorting = roundSmallDifference(arbeidsKorting, voorgaandeLoonstaat && voorgaandeLoonstaat.arbeidsKorting);
             }
 
-            // Bereken het aantal loon dagen in deze maand
+            // Bereken het aantal loondagen in deze maand
             // TODO: daadwerkelijk gewerkte uren/dagen bijhouden.
             var loonDagen = 0;
             var dagen = (new Date(this.kalenderJaar, maand, 0)).getDate();
@@ -273,7 +277,7 @@
             }
             var loonUren = loonDagen * 8;
 
-            // Bereken de reiskosten vergoeding indien van toepassing
+            // Bereken de reiskostenvergoeding indien van toepassing
             var reiskilometers = 0, reiskosten = 0;
             if(inkomstenverhouding.reiskostenOnbelast) {
                 reiskilometers = inkomstenverhouding.reiskostenOnbelast * loonDagen;
@@ -375,7 +379,7 @@
             this.tekenMenu('inkomstenverhouding');
             this.tekenMenu('loonuitdraai');
 
-            // Add eventlisteners for elementen met vrijloon-action data attribuut
+            // Add event listeners for elements with a vrijloon-action data attribute
             API.container.find('[data-vrijloon-action]').on('click', function() {
                 var el = $(this),
                     action = el.data('vrijloon-action'),
@@ -385,7 +389,7 @@
                 if(prevent) return false;
             });
 
-            // Add eventlistener for restore input file
+            // Add event listener for restore input file
             API.container.find('input#restore').on('change', function(event) {
                 API.restoreBestand(event.target.files[0]);
             });
@@ -410,29 +414,29 @@
 
                 var dbtype = db[type];
 
-                // Valideer form values
+                // Valideer de waarden van het formulier
                 if(type == 'werkgever') {
-                    // Controleer of loonheffings nummer uniek is
+                    // Controleer of het loonheffingennummer uniek is
                     if(dbtype({nummer:{is:row.nummer}}).filter({___id:{"!is":row.id}}).count()) {
-                        API.notification(false, 'Er bestaat al een werkgever met loonheffingsnummer ' + row.nummer, 'warning', form.find('.modal-body'))
+                        API.notification(false, 'Er bestaat al een werkgever met loonheffingennummer ' + row.nummer, 'warning', form.find('.modal-body'))
                         return false;
                     }
                 }else if(type == 'werknemer') {
                     if(!row.nummer) {
                         row.nummer = ('0000' +(1*dbtype().max('nummer') + 1)).slice(-4);
                     }
-                    // Controleer of werknemer nummer uniek is
+                    // Controleer of het werknemersnummer uniek is
                     if(dbtype({nummer:{is:row.nummer}}).filter({___id:{"!is":row.id}}).count()) {
                         API.notification(false, 'Er bestaat al een werknemer met nummer ' + row.nummer, 'warning', form.find('.modal-body'))
                         return false;
                     }
-                    // Controleer of BSN unique is
+                    // Controleer of het BSN uniek is
                     if(dbtype({bsn:{is:row.bsn}}).filter({___id:{"!is":row.id}}).count()) {
-                        API.notification(false, 'Er bestaat al een werknemer met bsn ' + row.bsn, 'warning', form.find('.modal-body'))
+                        API.notification(false, 'Er bestaat al een werknemer met BSN ' + row.bsn, 'warning', form.find('.modal-body'))
                         return false;
                     }
                 }else if(type == 'inkomstenverhouding') {
-                    // Controleer of combinatie unique is
+                    // Controleer of de combinatie uniek is
                     if(dbtype({nummer:{is:row.nummer}}).filter({werkgever:{is:row.werkgever}}).filter({werknemer:{is:row.werknemer}}).filter({___id:{"!is":row.id}}).count()) {
                         API.notification(false, 'De combinatie van werkgever, werknemer en nummer inkomstenverhouding moet uniek zijn', 'warning', form.find('.modal-body'))
                         return false;
@@ -470,20 +474,20 @@
                     });
                     type = 'loonuitdraai';
                     message = '';
-                    if(count.nieuw) message+= count.nieuw + ' loonuitdraaien gemaakt';
-                    if(count.nieuw && count.update) message+= ' & ';
-                    if(count.update) message+= count.update + ' loonuitdraaien geupdate';
+                    if(count.nieuw) message+= count.nieuw + (count.nieuw == 1 ? ' loonuitdraai' : ' loonuitdraaien') + ' gemaakt';
+                    if(count.nieuw && count.update) message+= ' en ';
+                    if(count.update) message+= count.update + (count.update == 1 ? ' loonuitdraai' : ' loonuitdraaien') + ' bijgewerkt';
                 }
 
                 if(type != 'loonuitdraai') {
                     if(!row.id) {
                         dbtype.insert(row);
 
-                        message = type + ' toegevoegd';
+                        message = hoofdletter(type) + ' toegevoegd';
                     }else{
                         dbtype(row.id).update(row);
 
-                        message = type + ' aangepast';
+                        message = hoofdletter(type) + ' aangepast';
                     }
                 }
                 API.tekenMenu(type);
@@ -498,7 +502,7 @@
                 }, 3000)).modal('hide');
 
                 return false;
-            }); // Einde Handle form
+            }); // End of form submit handling
 
             API.container.find('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
                 var tabId = $(e.target).attr('aria-controls'),
@@ -627,7 +631,7 @@
                     title: {
                         display: true,
                         position: 'bottom',
-                        text: 'Loonheffings aangifte per maand',
+                        text: 'Aangifte loonheffingen per maand',
                     }
                 }
             });
@@ -715,7 +719,7 @@
                 this.schrijfOpslag(nieuw);
             } catch (e) {
                 this.schrijfOpslag(huidig);
-                throw new Error('De backup past niet in de opslag van de browser, de huidige gegevens zijn niet gewijzigd. (' + e.message + ')');
+                throw new Error('De backup past niet in de opslag van de browser; de huidige gegevens zijn niet gewijzigd. (' + e.message + ')');
             }
 
             for(dbname in db) {
@@ -762,13 +766,13 @@
                         zip.file(zipEntry.name).async("string")
                         .then(function success(data) {
                             if (zipEntry.name.match(/\.backup$/)) {
-                                // back compat
+                                // backward compatibility
                                 data = JSON.parse(decodeURIComponent(escape(window.atob(data))));
                             }
                             if(!API.unpackDatabase(data)) {
-                                API.notification('Backup restore mislukt!', 'Vermoedelijk bevat het bestand: '+zipEntry.name+' geen geldige VrijLoon databases', 'danger', API.container.find('.main'));
+                                API.notification('Backup terugzetten mislukt!', 'Vermoedelijk bevat het bestand '+zipEntry.name+' geen geldige database van Vrij Loon', 'danger', API.container.find('.main'));
                             }else{
-                                var notification = API.notification('Backup restored', 'van bestand: '+zipEntry.name, 'success', API.container.find('.main'));
+                                var notification = API.notification('Backup teruggezet', 'Uit bestand: '+zipEntry.name, 'success', API.container.find('.main'));
                                 setTimeout(function() {
                                     notification.hide('fast', function() {
                                         notification.remove();
@@ -783,16 +787,16 @@
                                 API.initDashboard();
                             }
                         }).catch(function(e) {
-                            API.notification('Backup restore mislukt!', e.message, 'danger', API.container.find('.main'));
+                            API.notification('Backup terugzetten mislukt!', e.message, 'danger', API.container.find('.main'));
                         });
                     }
                 });
 
                 if(!foundFile) {
-                    API.notification('Backup Restore warning', "Geen backup bestand gevonden in bestand: " + bestand.name, 'danger', API.container.find('.main'));
+                    API.notification('Backup terugzetten mislukt!', 'Geen backup gevonden in bestand: ' + bestand.name, 'danger', API.container.find('.main'));
                 }
             }, function (e) {
-                API.notification('Backup Restore error', "Error reading " + bestand.name + " : " + e.message, 'danger', API.container.find('.main'));
+                API.notification('Backup terugzetten mislukt!', 'Fout bij het lezen van ' + bestand.name + ': ' + e.message, 'danger', API.container.find('.main'));
             });
         },
         pagina: function(paginaId) {
@@ -801,7 +805,7 @@
                 this.initDashboard();
             }
             if (paginaId != 'loonuitdraai') {
-                document.title = 'Vrij Loon - ' + paginaId;
+                document.title = 'Vrij Loon - ' + hoofdletter(paginaId);
             }
             API.container.find('.main .page').hide('fast')
                 .filter('[data-page="'+paginaId+'"]').show('fast');
@@ -817,7 +821,7 @@
                 form[0].reset();
                 form.find('[name="id"]').val('');
 
-                modal.find('.modal-title').text('Voeg een ' + type + ' toe');
+                modal.find('.modal-title').text(type == 'maak-loonuitdraai' ? 'Maak een loonuitdraai' : 'Voeg een ' + type + ' toe');
 
                 if(type == 'inkomstenverhouding') {
                     this.laadVanuitDatabase(modal, 'werkgever');
@@ -876,7 +880,7 @@
                 control = API.container.find('[name="' + key + '"]');
 
                 if(!control.length) {
-                    API.log('Geen control gevonden voor code: ' + key);
+                    API.log('Geen invoerveld gevonden voor code: ' + key);
                 }else{
                     this.laadDropdown(control, jaarTarieven.codes[key]);
                 }
@@ -977,13 +981,13 @@
                             ul.append($('<li/>').append( $('<a/>').attr('href', '#').text(label).on('click', function() {
                                 var page = API.container.find('.page[data-page="loonuitdraai"]');
 
-                                // Hang data aan pagina
+                                // Hang de data aan de pagina
                                 page.data('loonuitdraai', row);
 
-                                // Vernieuw informatie op pagina
+                                // Vernieuw de informatie op de pagina
                                 page.find('.nav-tabs .active a').trigger('shown.bs.tab');
 
-                                // Zet pagina ook al is die actief, zien we dat er iets veranderd
+                                // Toon de pagina ook als die al actief is, zo zien we dat er iets verandert
                                 API.pagina('loonuitdraai');
 
                                 return false;
@@ -1025,12 +1029,12 @@
                             label = ""
 
                             if(werkgever[row.werkgever]) label+= werkgever[row.werkgever].code + ' - ';
-                            else    API.log('Onbekende werkgever "'+row.werkgever+'", vermoedelijk is het loonheffingsnummer aangepast');
+                            else    API.log('Onbekende werkgever "'+row.werkgever+'", vermoedelijk is het loonheffingennummer aangepast');
 
                             label+= row.nummer + ' ';
 
                             if(werknemer[row.werknemer]) label+= werknemer[row.werknemer].voorletters + ' ' + werknemer[row.werknemer].naam;
-                            else    API.log('Onbekende werkenemr "'+row.werkgever+'", vermoedelijk is het werknemersnummer aangepast');
+                            else    API.log('Onbekende werknemer "'+row.werknemer+'", vermoedelijk is het werknemersnummer aangepast');
 
                             formTitle = 'Bewerk inkomstenverhouding #' + row.nummer;
                         }else if(type == 'loonuitdraai') {

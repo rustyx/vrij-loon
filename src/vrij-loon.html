@@ -96,7 +96,7 @@
                 <div class="page hidden-print" data-page="dashboard">
                     <h1 class="page-header">Dashboard</h1>
 
-                    <p class="well well-sm">Door gebruik te maken van deze app gaat u akkoord met de licentie. We raden aan om bij eerste gebruik de <a href="#" data-vrijloon-action="pagina" data-vrijloon-parameter="help">Help</a> pagina aandachtig door te nemen</p>
+                    <p class="well well-sm">Door gebruik te maken van deze app gaat u akkoord met de licentie. We raden aan om bij eerste gebruik de <a href="#" data-vrijloon-action="pagina" data-vrijloon-parameter="help">Help</a>-pagina aandachtig door te nemen.</p>
 
                     <div class="row">
                         <div id="chart-salaris" class="col-md-5 chart">
@@ -119,12 +119,12 @@
                         <ul>
                             <li><a href="#wat">Wat is Vrij Loon?</a></li>
                             <li><a href="#hoe">Hoe werkt dit, wat moet ik doen?</a></li>
-                            <li><a href="#database">Waar worden mijn gegevens opslagen?</a></li>
+                            <li><a href="#database">Waar worden mijn gegevens opgeslagen?</a></li>
                             <li><a href="#veilig">Hoe veilig zijn de opgeslagen gegevens?</a></li>
                             <li><a href="#backup">Hoe maak ik een backup?</a></li>
-                            <li><a href="#loonnummer">Wat is mijn loonheffingsnummer?</a></li>
+                            <li><a href="#loonnummer">Wat is mijn loonheffingennummer?</a></li>
                             <li><a href="#inkverh">Wat is een inkomstenverhouding?</a></li>
-                            <li><a href="#aangifte">Hoe doe ik aangifte bij de belastingdienst?</a></li>
+                            <li><a href="#aangifte">Hoe doe ik aangifte bij de Belastingdienst?</a></li>
                             <li><a href="#todo">Nog te doen</a></li>
                             <li><a href="#license">Licentie</a></li>
                         </ul>
@@ -133,11 +133,11 @@
                         <div>
                             <a name="wat"></a>
                             <h3>Wat is Vrij Loon?</h3>
-                            <p>Vrij Loon is een open programma dat door iedereen vrij gebruikt kan worden om loonstaten en loonstroken te maken die je moet bijhouden als je een eigen loonadministratie beheert.
-                                Alhoewel het project begon als een test om nieuwe technieken uit te proberen, is het wel de bedoeling dat Vrij Loon een correct (maar vooralsnog beperkt) alternatief bied voor betaalde diensten.<br/>
+                            <p>Vrij Loon is een open programma dat door iedereen vrij gebruikt kan worden om loonstaten en loonstroken te maken die u moet bijhouden als u een eigen loonadministratie beheert.
+                                Alhoewel het project begon als een test om nieuwe technieken uit te proberen, is het wel de bedoeling dat Vrij Loon een correct (maar vooralsnog beperkt) alternatief biedt voor betaalde diensten.<br/>
                                 <br/>
-                                Vooralsnog wordt eigenlijk alleen een DGA loon zonder werknemersverzekeringen, zonder aftrekposten ondersteund.
-                                Hulp bij het implementeren van missende berekeningen wordt zeer op prijsgesteld.
+                                Vooralsnog wordt eigenlijk alleen een DGA-loon zonder werknemersverzekeringen en zonder aftrekposten ondersteund.
+                                Hulp bij het implementeren van ontbrekende berekeningen wordt zeer op prijs gesteld.
                             </p>
                         </div>
 
@@ -146,23 +146,23 @@
                             <h3>Hoe werkt Vrij Loon, wat moet ik doen?</h3>
 
                             <p class="hidden">
-                                Download het `vrij-loon.single.html` bestand uit de dist folder of van de laatste release en bewaar het op uw computer. Dubbelklik vervolgens op dit html bestand om Vrij Loon te starten
+                                Download het bestand `vrij-loon.single.html` uit de map `dist` of van de laatste release en bewaar het op uw computer. Dubbelklik vervolgens op dit html-bestand om Vrij Loon te starten.
                             </p>
                             <p>Volg de volgende stappen:<br/>
                                - Stap 1: Voeg een werkgever toe<br/>
-                               - Stap 2: Voeg een werknemer toe <small><i>Let wel, werknemers zijn niet uniek per werkgever maar uniek binnen de app</i></small><br/>
+                               - Stap 2: Voeg een werknemer toe <small><i>Let wel, werknemers zijn niet uniek per werkgever, maar uniek binnen de app</i></small><br/>
                                - Stap 3: Voeg een inkomstenverhouding toe <small><i>Dit is meestal gelijk aan een arbeidsovereenkomst</i></small><br/>
                                - Stap 4: Maak een loonuitdraai!<br/>
                                <br/>
-                               Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijzen wij u naar het <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html" target="_blank">Handboek Loonheffingen</a> van de belastingdienst.
+                               Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijzen wij u naar het <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html" target="_blank">Handboek Loonheffingen</a> van de Belastingdienst.
                             </p>
                         </div>
 
                         <div>
                             <a name="database"></a>
-                            <h3>Waar worden mijn gegevens opslagen?</h3>
+                            <h3>Waar worden mijn gegevens opgeslagen?</h3>
                             <p>
-                                Deze app functioneert als een op zichzelf staande html pagina, er worden dan ook geen enkele gegevens verstuurd of opgeslagen anders dan op uw eigen computer.
+                                Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer.
                             </p>
                         </div>
 
@@ -170,8 +170,8 @@
                             <a name="veilig"></a>
                             <h3>Hoe veilig zijn de opgeslagen gegevens?</h3>
                             <p>
-                                Op dit moment worden de gegevens als platte tekst opgeslagen in de localStorage van uw browser. Het sandbox beveiligings model van uw browser zorgt ervoor
-                                dat deze gegevens niet door derde partijen (bv andere websites) kunnen worden ingezien. Zelf kunt u de opgeslagen gegevens in de meeste browsers
+                                Op dit moment worden de gegevens als platte tekst opgeslagen in de localStorage van uw browser. Het sandbox-beveiligingsmodel van uw browser zorgt ervoor
+                                dat deze gegevens niet door derde partijen (bv. andere websites) kunnen worden ingezien. Zelf kunt u de opgeslagen gegevens in de meeste browsers
                                 inzien via de Developers Toolbox. Raadpleeg hiervoor de Help van uw browser.
 
                                 <div class="alert alert-warning" role="alert">
@@ -186,11 +186,11 @@
                             <a name="backup"></a>
                             <h3>Hoe maak ik een backup?</h3>
                             <p>
-                                Om een backup te maken klikt u in de bovenste menu balk op '<i class="glyphicon glyphicon-download-alt"></i> Backup', vervolgens op 'Download Database'.
-                                Er wordt automatisch een zip bestand met daarin de gehele database gedownload.<br/>
+                                Om een backup te maken klikt u in de bovenste menubalk op '<i class="glyphicon glyphicon-download-alt"></i> Backup', vervolgens op 'Download Database'.
+                                Er wordt automatisch een zipbestand met daarin de gehele database gedownload.<br/>
                                 <br/>
                                 Om een database terug te zetten klikt u weer op '<i class="glyphicon glyphicon-download-alt"></i> Backup' en vervolgens klikt u op 'Kies Bestand' onder 'Restore Database'.
-                                In de popup die verschijnt selecteert u een eerder gedownload zip bestand met daarin de backup van de database. De backup wordt na selectie direct teruggezet.
+                                In de pop-up die verschijnt, selecteert u een eerder gedownload zipbestand met daarin de backup van de database. De backup wordt na selectie direct teruggezet.
 
                                 <div class="alert alert-warning" role="alert">
                                     <strong>Let op!</strong><br/>
@@ -202,12 +202,12 @@
 
                         <div>
                             <a name="loonnummer"></a>
-                            <h3>Wat is mijn loonheffingsnummer?</h3>
+                            <h3>Wat is mijn loonheffingennummer?</h3>
                             <p>
-                                Als u loon gaat uitbetalen moet u zich aanmelden bij de belastingdienst als werkgever. Dit kunt u met behulp van dit
-                                formulier doen: <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/melding_loonheffingen_aanmelding_werkgever" target="_blank">Melding Loonheffingen Aanmelding Werkgever</a>
+                                Als u loon gaat uitbetalen, moet u zich aanmelden bij de Belastingdienst als werkgever. Dit kunt u met behulp van dit
+                                formulier doen: <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/melding_loonheffingen_aanmelding_werkgever" target="_blank">Melding Loonheffingen Aanmelding Werkgever</a>.
                                 <br/><br/>
-                                Het is ook aan te raden om het Handboek Loonheffingen door te nemen, zie hier voor het <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html" target="_blank">stappenplan</a>. Met name Stap 3 is belangrijk aandachtig door te nemen.
+                                Het is ook aan te raden om het Handboek Loonheffingen door te nemen; zie hiervoor het <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html" target="_blank">stappenplan</a>. Het is met name belangrijk om stap 3 aandachtig door te nemen.
                             </p>
                         </div>
 
@@ -215,45 +215,45 @@
                             <a name="inkverh"></a>
                             <h3>Wat is een inkomstenverhouding?</h3>
                             <p>
-                                Simpel gezegd, een inkomstenverhouding is meestal gelijk aan de dienstbetrekking. De combinatie van
-                                loonheffingsnummer, burger service nummer van de werknemer en het nummer inkomstenverhouding moet uniek zijn.
-                                U kunt dus meerdere inkomstenverhoudingen met een werknemer hebben.<br/>
+                                Simpel gezegd is een inkomstenverhouding meestal gelijk aan de dienstbetrekking. De combinatie van
+                                het loonheffingennummer, het burgerservicenummer van de werknemer en het nummer inkomstenverhouding moet uniek zijn.
+                                U kunt dus meerdere inkomstenverhoudingen met één werknemer hebben.<br/>
                                 <br/>
-                                Voor meer informatie zie het Handboek Loonheffingen <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_3_loonadministratie_aanleggen.html#HL-03.4" target="_blank">Stap 3.4</a>
+                                Zie voor meer informatie het Handboek Loonheffingen, <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_3_loonadministratie_aanleggen.html#HL-03.4" target="_blank">stap 3.4</a>.
                             </p>
                         </div>
 
                         <div>
                             <a name="aangifte"></a>
-                            <h3>Hoe doe ik aangifte bij de belastingdienst?</h3>
+                            <h3>Hoe doe ik aangifte bij de Belastingdienst?</h3>
                             <p>
-                                U kunt gebruik maken van het Aangifte programma loonheffingen van de belastingdienst. Dit programma kunt u
+                                U kunt gebruikmaken van het aangifteprogramma loonheffingen van de Belastingdienst. Dit programma kunt u
                                 downloaden op www.belastingdienst.nl nadat u bent ingelogd op 'Inloggen voor ondernemers'.<br/>
-                                <br/>Voor meer informatie zie het Handboek Loonheffingen <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_11_loonheffingen_aangeven_en_betalen.html#HL-d108e303" target="_blank">Stap 11.2.1</a>
+                                <br/>Zie voor meer informatie het Handboek Loonheffingen, <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_11_loonheffingen_aangeven_en_betalen.html#HL-d108e303" target="_blank">stap 11.2.1</a>.
                             </p>
                         </div>
 
                         <div>
                             <a name="todo"></a>
                             <h3>Nog te doen</h3>
-                            De volgende punten staan nog op onze verlanglijst om te implementeren, suggesties en/of hulp hierbij zijn welkom!
+                            De volgende punten staan nog op onze verlanglijst om te implementeren; suggesties en/of hulp hierbij zijn welkom!
 
-                            <p class="well well-sm">&#9744; Unit tests<br/>
-&#9744; Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv eenmalige uitbetaling toevoegen)<br/>
-&#9744; Kilometervergoeding aanpassen, rekening houdend met de onbelaste grondslag<br/>
-&#9744; Aftrekposten toevoegen<br/>
-&#9744; Berekeningen voor werknemersverzekeringen toevoegen?<br/>
-&#9744; Encrypt de backups<br/>
-&#9744; Encrypt de database<br/>
-&#9744; Mogelijkheid toevoegen om (encrypted) database op te slaan in een remote object store<br/>
-&#9744; Automatische versie check toevoegen<br/>
-&#9744; Automatisch aangite doen via Digipoort, zie oa stap 11.2.1 in het handboek loonheffingen</p>
+                            <p class="well well-sm">☐ Unittests<br/>
+☐ Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv. een eenmalige uitbetaling toevoegen)<br/>
+☐ Kilometervergoeding aanpassen, rekening houdend met de onbelaste grondslag<br/>
+☐ Aftrekposten toevoegen<br/>
+☐ Berekeningen voor werknemersverzekeringen toevoegen?<br/>
+☐ Backups versleutelen<br/>
+☐ Database versleutelen<br/>
+☐ Mogelijkheid toevoegen om de (versleutelde) database op te slaan in een remote object store<br/>
+☐ Automatische versiecontrole toevoegen<br/>
+☐ Automatisch aangifte doen via Digipoort, zie o.a. stap 11.2.1 in het Handboek Loonheffingen</p>
                         </div>
 
                         <div>
                             <a name="license"></a>
                             <h3>Licentie</h3>
-                            Door gebruik te maken van deze tool gaat u akkoord met de licentie
+                            Door gebruik te maken van deze tool gaat u akkoord met de licentie.
 
                             <p class="well well-sm">VrijLoon<br/>
 Copyright (C) 2017 Pndtech BV<br/>
@@ -358,11 +358,11 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <div class="col-xs-6">&nbsp;</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Loonheffingennummer</div>
+                                    <div class="col-xs-6">Loonheffingennummer:</div>
                                     <div class="col-xs-6">{{> werkgever.nummer }}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Loonheffingskorting</div>
+                                    <div class="col-xs-6">Loonheffingskorting:</div>
                                     <div class="col-xs-6">{{> inkomstenverhouding.loonheffingsKorting ? 'Ja' : 'Nee' }}</div>
                                 </div>
                             </div>
@@ -390,7 +390,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <div class="col-xs-6">
                                 <div class="row">
                                     <div class="col-xs-8">
-                                        2. Ingehouden loonbelasting/ premie volksverzekeringen<br/>
+                                        2. Ingehouden loonbelasting/premie volksverzekeringen<br/>
                                         <small>kolom 15</small>
                                     </div>
                                     <div class="col-xs-4">
@@ -528,7 +528,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <div class="col-xs-6">&nbsp;</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Loonheffingennummer</div>
+                                    <div class="col-xs-6">Loonheffingennummer:</div>
                                     <div class="col-xs-6">{{> werkgever.nummer }}</div>
                                 </div>
                             </div>
@@ -557,12 +557,12 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <th>1. Loon-<br/>tijdvak</th>
                                     <th>2. Nr.<br/>ink-<br/>verh.</th>
                                     <th>3. Loon<br/>in geld</th>
-                                    <th>4. Loon<br/>in anders<br/>dan geld</th>
+                                    <th>4. Loon<br/>anders dan<br/>in geld</th>
                                     <th>5. Fooien/<br/>uitkeringen</th>
                                     <th>7. Aftrek-<br/>posten</th>
                                     <th>8. Loon<br/>voor Wv</th>
                                     <th>12. Loon<br/>voor Zvw</th>
-                                    <th>14. Loon<br/>voor IB/Vv</th>
+                                    <th>14. Loon<br/>voor LB/Vv</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -588,7 +588,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <thead>
                                 <tr>
                                     <th>1. Loon-<br/>tijdvak</th>
-                                    <th>15. Ingehouden<br/>IB/premie Vv</th>
+                                    <th>15. Ingehouden<br/>LB/premie Vv</th>
                                     <th>16. Ingehouden<br/>bijdrage Zvw</th>
                                     <th>17. Uitbetaald<br/>bedrag</th>
                                     <th>18. Verrekende<br/>arbeidskorting</th>
@@ -611,7 +611,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     </script>
 
                     <script id="tmpl-loonstrook" type="text/x-jsrender">
-                        <h1>Salarisspecificatie {{> kolom1 }}</h1>
+                        <h1>Salarisspecificatie {{> kolom1.toLowerCase() }}</h1>
 
                         <hr class="divider">
 
@@ -728,7 +728,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <tfoot>
                                         <tr>
                                             <th colspan="3">BETAALD PER KAS</th>
-                                            <th align="right"><span class="pull-left">&euro;</span>{{nf uitbetaald /}}</th>
+                                            <th align="right"><span class="pull-left">€</span>{{nf uitbetaald /}}</th>
                                             <th colspan="2"></th>
                                     </tfoot>
                                 </table>
@@ -803,7 +803,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <div class="col-xs-6">{{> ibDitJaar.codes.tijdvakSoort[inkomstenverhouding.tijdvakSoort].replace('Loon per ', '') }}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Heffingskorting</div>
+                                    <div class="col-xs-6">Loonheffingskorting</div>
                                     <div class="col-xs-6">{{if inkomstenverhouding.loonheffingsKorting }}Ja{{else}}Nee{{/if}}</div>
                                 </div>
                             </div>
@@ -819,15 +819,15 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <div class="col-xs-6">{{nf cumulatief.brutoLoon /}}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Loon kolom8</div>
+                                    <div class="col-xs-6">Loon kolom 8</div>
                                     <div class="col-xs-6">{{nf cumulatief.kolom8 /}}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Loon kolom12</div>
+                                    <div class="col-xs-6">Loon kolom 12</div>
                                     <div class="col-xs-6">{{nf cumulatief.kolom12 /}}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Loon kolom14</div>
+                                    <div class="col-xs-6">Loon kolom 14</div>
                                     <div class="col-xs-6">{{nf cumulatief.kolom14 /}}</div>
                                 </div>
                                 <div class="row">
@@ -835,7 +835,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                     <div class="col-xs-6">{{nf cumulatief.arbeidsKorting /}}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-xs-6">Netto loon</div>
+                                    <div class="col-xs-6">Nettoloon</div>
                                     <div class="col-xs-6">{{nf cumulatief.nettoLoon /}}</div>
                                 </div>
                             </div>
@@ -850,7 +850,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
                     <h4 class="modal-title">Pas een werkgever aan</h4>
                 </div>
 
@@ -860,9 +860,9 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="werkgever-nummer">Loonheffingsnummer</label>
-                                <span class="help-block">Elk loonheffingsnummer zou maar 1 keer moeten worden toegevoegd</span>
-                                <input type="text" class="form-control" id="werkgever-nummer" name="nummer" placeholder="00000000L01" required>
+                                <label for="werkgever-nummer">Loonheffingennummer</label>
+                                <span class="help-block">Elk loonheffingennummer mag maar één keer worden toegevoegd</span>
+                                <input type="text" class="form-control" id="werkgever-nummer" name="nummer" placeholder="000000000L01" required>
                             </div>
                         </div>
                     </div>
@@ -899,14 +899,14 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="contact">Contact persoon</label>
-                                <span class="help-block">Voor de belastingdienst</span>
+                                <label for="contact">Contactpersoon</label>
+                                <span class="help-block">Voor de Belastingdienst</span>
                                 <input type="text" class="form-control" id="contact" name="contact" placeholder="Jan de Vries" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="tel">Telefoon nummer</label>
+                                <label for="tel">Telefoonnummer</label>
                                 <span class="help-block">Zonder spaties, haakjes of koppeltekens</span>
                                 <input type="tel" class="form-control" id="tel" name="tel" placeholder="0881234567" required>
                             </div>
@@ -923,13 +923,13 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Aangifte tijdvak</label><br/>
+                                <label>Aangiftetijdvak</label><br/>
                                 <div class="btn-group" data-toggle="buttons">
                                     <label class="btn btn-primary active">
                                     <input type="radio" name="tijdvak" value="maand"> Maand
                                     </label>
                                     <!-- label class="btn btn-primary">
-                                    <input type="radio" name="tijdvak" value="4weken"> 4 Weken
+                                    <input type="radio" name="tijdvak" value="4weken"> 4 weken
                                     </label -->
                                 </div>
                             </div>
@@ -950,7 +950,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
                     <h4 class="modal-title">Pas een werknemer aan</h4>
                 </div>
 
@@ -960,7 +960,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="nummer">Werknemers nummer</label>
+                                <label for="nummer">Werknemersnummer</label>
                                 <input type="text" class="form-control" id="nummer" name="nummer" placeholder="001">
                             </div>
                         </div>
@@ -972,7 +972,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
-                                <label for="tussenvoegsels">tussenvoegsels</label>
+                                <label for="tussenvoegsels">Tussenvoegsels</label>
                                 <input type="text" class="form-control" id="tussenvoegsels" name="tussenvoegsels" placeholder="van">
                             </div>
                         </div>
@@ -987,7 +987,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="bsn">BSN</label>
-                                <input type="text" class="form-control" id="bsn" name="bsn" placeholder="Burger Service Nummer" required>
+                                <input type="text" class="form-control" id="bsn" name="bsn" placeholder="Burgerservicenummer" required>
                             </div>
                         </div>
                         <div class="col-md-2">
@@ -1073,8 +1073,8 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title">Pas een inkomsten verhouding aan</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                    <h4 class="modal-title">Pas een inkomstenverhouding aan</h4>
                 </div>
 
                 <form action="#" method="get">
@@ -1083,7 +1083,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="invher-nummer">Nummer Inkomstenverhouding</label>
+                                <label for="invher-nummer">Nummer inkomstenverhouding</label>
                                 <input type="number" class="form-control" id="invher-nummer" name="nummer" placeholder="0001" required>
                             </div>
                         </div>
@@ -1091,7 +1091,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <div class="form-group">
                                 <label for="werkgever">Werkgever</label>
                                 <select class="form-control" id="werkgever" name="werkgever" required>
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
@@ -1101,7 +1101,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <div class="form-group">
                                 <label for="werknemer">Werknemer</label>
                                 <select class="form-control" id="werknemer" name="werknemer" required>
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
@@ -1121,13 +1121,13 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-2">
                             <div class="form-group">
-                                <label for="contractUren">Contract Uren</label>
+                                <label for="contractUren">Contracturen</label>
                                 <input type="number" class="form-control" id="contractUren" name="contractUren" step="0.01" placeholder="40" required>
                             </div>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
-                                <label for="brutoLoon">Contract Loon</label>
+                                <label for="brutoLoon">Contractloon</label>
                                 <input type="number" class="form-control" id="brutoLoon" name="brutoLoon" step="0.01" placeholder="3750" required>
                             </div>
                         </div>
@@ -1145,7 +1145,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
-                                <label for="wkrVergoeding">WKR vergoeding <i class="glyphicons glyphicons-car"></i></label>
+                                <label for="wkrVergoeding">WKR-vergoeding <i class="glyphicons glyphicons-car"></i></label>
                                 <input type="number" class="form-control" id="wkrVergoeding" name="wkrVergoeding" step="0.01" placeholder="0">
                             </div>
                         </div>
@@ -1153,13 +1153,13 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="beginDatum">Begin datum</label>
+                                <label for="beginDatum">Begindatum</label>
                                 <input type="date" class="form-control" id="beginDatum" name="beginDatum" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="eindDatum">Eind datum</label>
+                                <label for="eindDatum">Einddatum</label>
                                 <input type="date" class="form-control" id="eindDatum" name="eindDatum">
                             </div>
                         </div>
@@ -1203,9 +1203,9 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     <div class="row">
                         <div class="col-md-5">
                             <div class="form-group">
-                                <label for="tabelSoort">Tabel soort</label>
+                                <label for="tabelSoort">Tabelsoort</label>
                                 <select class="form-control" id="tabelSoort" name="tabelSoort" required>
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
@@ -1226,7 +1226,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <div class="form-group">
                                 <label for="tijdvakSoort">Loontijdvak</label>
                                 <select class="form-control" id="tijdvakSoort" name="tijdvakSoort" data-default-value="2" required>
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
@@ -1236,7 +1236,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <div class="form-group">
                                 <label for="codeLoon">Looncode</label>
                                 <select class="form-control" id="codeLoon" name="codeLoon" required>
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
@@ -1244,15 +1244,15 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <div class="form-group">
                                 <label for="codeZvw">Code Zvw</label><br/>
                                 <select class="form-control" id="codeZvw" name="codeZvw" required>
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="codeIvp">Code verzekeringsplicht</label>
+                                <label for="codeIvp">Code invloed verzekeringsplicht</label>
                                 <select class="form-control" id="codeIvp" name="codeIvp">
-                                    <option value="">geen</option>
+                                    <option value="">Geen</option>
                                 </select>
                             </div>
                         </div>
@@ -1261,7 +1261,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
 
                 <div class="modal-footer">
                     <div class="col-md-8 footer-note">
-                        Noot: voor DGA kies tabel 0, wit, looncode 17, code zvw M.
+                        Noot: kies voor een DGA tabel 0, wit, looncode 17, code Zvw M.
                     </div>
                     <div class="col-md-4 footer-buttons">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Sluit</button>
@@ -1277,7 +1277,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
                     <h4 class="modal-title">Draai de lonen voor een periode</h4>
                 </div>
 

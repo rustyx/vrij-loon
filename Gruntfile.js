@@ -62,7 +62,7 @@ module.exports = function(grunt) {
 
                                         replacement+= '</script>';
 
-                                        // Immediately cleanup zip files
+                                        // Immediately clean up zip files
                                         grunt.file.delete(file + '.zip');
                                     }else{
                                         content[cssOrJs]+= grunt.file.read( file );
@@ -242,7 +242,7 @@ module.exports = function(grunt) {
 
     var staging = prepareOptions.staging || '.tmp/zip/';
 
-    // Add the javascript that unzips the embedded zipfile,
+    // Add the JavaScript that unzips the embedded zip file,
     // use promises to ensure we load data in the right order
     // first html, then css, then js
     for(var srcFile in options.srcConfig) {

@@ -37,7 +37,7 @@
                 //34: 'Uitkering in het kader van de Wet inkomensvoorziening oudere en gedeeltelijk arbeidsongeschikte werkloze werknemers (IOAW)',
                 //35: 'Vervolguitkering in het kader van de Nieuwe Werkloosheidswet (nWW)',
                 //36: 'Uitkering in het kader van de Wet arbeidsongeschiktheidsverzekering zelfstandigen (Waz)',
-                //37: 'Wet werk en arbeidsongeschiktheidsvoorziening jonggehandicapten (Wet Wajong)',
+                //37: 'Wet arbeidsongeschiktheidsvoorziening jonggehandicapten (Wajong)',
                 //38: 'Samenloop (gelijktijdig of volgtijdelijk) van uitkeringen van Wet Wajong met Waz, WAO/IVA of WGA',
                 //39: 'Uitkering in het kader van de Regeling inkomensvoorziening volledig arbeidsongeschikten (IVA)',
                 //40: 'Uitkering in het kader van de Regeling werkhervatting gedeeltelijk arbeidsgeschikten (WGA)',
@@ -54,7 +54,7 @@
                 //58: 'Arbeidsongeschiktheidspensioen dat via de werkgever is opgebouwd',
                 //59: 'Lijfrenten die zijn afgesloten in het kader van een individuele of collectieve arbeidsovereenkomst',
                 //60: 'Lijfrenten die niet zijn afgesloten in het kader van een individuele of collectieve arbeidsovereenkomst',
-                //61: 'Aanvulling van de werkgever aan een werknemer op een uitkering werknemersverzekeringen, terwijl de dienstbetrekking is be�indigd',
+                //61: 'Aanvulling van de werkgever aan een werknemer op een uitkering werknemersverzekeringen, terwijl de dienstbetrekking is beëindigd',
                 //62: 'Ontslagvergoeding/transitievergoeding',
                 //63: 'Overige, niet hiervoor aangegeven, pensioenen of samenloop van meerdere pensioenen/lijfrenten (al dan niet hiervoor aangegeven) of een betaling op grond van een afspraak na einde dienstbetrekking',
             },
@@ -160,12 +160,12 @@
                 { bedrag: 0 },
             ],
         },
-        // Would have preferred string literals, but IE doesnt get that (Edge does)
+        // Would have preferred template literals, but IE doesn't support those (Edge does)
         // we need the var i / return statement to prevent uglifyjs from removing the inner function
         loonstaatTemplate: (function () {
             var i = 1;
             /* @preserve
-            <h1>Loonstaat 2017 <small>periode {{>periode}}, werknemer {{> werknemer.nummer }} / {{> inkomstenverhouding.nummer}}</small></h1>
+            <h1>Loonstaat 2016 <small>periode {{>periode}}, werknemer {{> werknemer.nummer }} / {{> inkomstenverhouding.nummer}}</small></h1>
             <p>Kalenderjaar: {{>jaar}}</p>
 
             <hr class="divider">
@@ -229,7 +229,7 @@
                 </div>
                 <div class="col-xs-6">
                     <div class="row">
-                        <div class="col-xs-6">Loonheffingennummer</div>
+                        <div class="col-xs-6">Loonheffingennummer:</div>
                         <div class="col-xs-6">{{> werkgever.nummer }}</div>
                     </div>
                 </div>
@@ -296,7 +296,7 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-8">
-                            Loon voor de loonbelasting/ volksverzekeringen<br/>
+                            Loon voor de loonbelasting/volksverzekeringen<br/>
                             <small>kolom 14</small>
                         </div>
                         <div class="col-xs-4">
@@ -323,7 +323,7 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-8">
-                            Ingehouden loonbelasting/ premie volksverzekeringen<br/>
+                            Ingehouden loonbelasting/premie volksverzekeringen<br/>
                             <small>kolom 15</small>
                         </div>
                         <div class="col-xs-4">
@@ -431,7 +431,7 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-8">
-                            Levensloop verlofkorting<br/>
+                            Levensloopverlofkorting<br/>
                             <small>kolom 19</small>
                         </div>
                         <div class="col-xs-4">

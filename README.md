@@ -2,12 +2,12 @@
 
 *   [Wat is Vrij Loon?](#wat)
 *   [Hoe werkt dit, wat moet ik doen?](#hoe)
-*   [Waar worden mijn gegevens opslagen?](#database)
+*   [Waar worden mijn gegevens opgeslagen?](#database)
 *   [Hoe veilig zijn de opgeslagen gegevens?](#veilig)
 *   [Hoe maak ik een backup?](#backup)
-*   [Wat is mijn loonheffingsnummer?](#loonnummer)
+*   [Wat is mijn loonheffingennummer?](#loonnummer)
 *   [Wat is een inkomstenverhouding?](#inkverh)
-*   [Hoe doe ik aangifte bij de belastingdienst?](#aangifte)
+*   [Hoe doe ik aangifte bij de Belastingdienst?](#aangifte)
 *   [Nog te doen](#todo)
 *   [Licentie](#license)
 
@@ -15,9 +15,9 @@
 
 ### Wat is Vrij Loon?
 
-Vrij Loon is een open programma dat door iedereen vrij gebruikt kan worden om loonstaten en loonstroken te maken die je moet bijhouden als je een eigen loonadministratie beheert. Alhoewel het project begon als een test om nieuwe technieken uit te proberen, is het wel de bedoeling dat Vrij Loon een correct (maar vooralsnog beperkt) alternatief bied voor betaalde diensten.
+Vrij Loon is een open programma dat door iedereen vrij gebruikt kan worden om loonstaten en loonstroken te maken die u moet bijhouden als u een eigen loonadministratie beheert. Alhoewel het project begon als een test om nieuwe technieken uit te proberen, is het wel de bedoeling dat Vrij Loon een correct (maar vooralsnog beperkt) alternatief biedt voor betaalde diensten.
 
-Vooralsnog wordt eigenlijk alleen een DGA loon zonder werknemersverzekeringen, zonder aftrekposten en zonder bijtelling ondersteund. Hulp bij het implementeren van missende berekeningen wordt zeer op prijsgesteld.
+Vooralsnog wordt eigenlijk alleen een DGA-loon zonder werknemersverzekeringen, aftrekposten en bijtelling ondersteund. Hulp bij het implementeren van ontbrekende berekeningen wordt zeer op prijs gesteld.
 
 
 
@@ -25,32 +25,32 @@ Vooralsnog wordt eigenlijk alleen een DGA loon zonder werknemersverzekeringen, z
 
 ### Hoe werkt Vrij Loon, wat moet ik doen?
 
-Download het `vrij-loon.single.html` bestand uit de dist folder of van de laatste release en bewaar het op uw computer. Dubbelklik vervolgens op dit html bestand om Vrij Loon te starten
+Download het bestand `vrij-loon.single.html` uit de map `dist` of van de laatste release en bewaar het op uw computer. Dubbelklik vervolgens op dit html-bestand om Vrij Loon te starten.
 
 Volg de volgende stappen:
 - Stap 1: Voeg een werkgever toe
-- Stap 2: Voeg een werknemer toe <small>_Let wel, werknemers zijn niet uniek per werkgever maar uniek binnen de app_</small>
+- Stap 2: Voeg een werknemer toe <small>_Let wel, werknemers zijn niet uniek per werkgever, maar uniek binnen de app_</small>
 - Stap 3: Voeg een inkomstenverhouding toe <small>_Dit is meestal gelijk aan een arbeidsovereenkomst_</small>
 - Stap 4: Maak een loonuitdraai!
 
-Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijzen wij u naar het [Handboek Loonheffingen](https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/) van de belastingdienst.
+Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijzen wij u naar het [Handboek Loonheffingen](https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/) van de Belastingdienst.
 
 
 <a name="release"></a>
 
-### Voor softwareontwikkelaars: how maak ik een release van een nieuwe versie?
+### Voor softwareontwikkelaars: hoe maak ik een release van een nieuwe versie?
 
 1. Pas het versienummer in `package.json` aan.
 2. `npm ci`, `bower update`
 3. `grunt build`
 4. `git commit`, `git push`
-5. (eventueel) Upload de `dist` folder naar je web server.
+5. Upload (eventueel) de map `dist` naar uw webserver.
 
 <a name="database"></a>
 
-### Waar worden mijn gegevens opslagen?
+### Waar worden mijn gegevens opgeslagen?
 
-Deze app functioneert als een op zichzelf staande html pagina, er worden dan ook geen enkele gegevens verstuurd of opgeslagen anders dan op uw eigen computer.
+Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer.
 
 
 
@@ -58,7 +58,7 @@ Deze app functioneert als een op zichzelf staande html pagina, er worden dan ook
 
 ### Hoe veilig zijn de opgeslagen gegevens?
 
-Op dit moment worden de gegevens als platte tekst opgeslagen in de localStorage van uw browser. Het sandbox beveiligings model van uw browser zorgt ervoor dat deze gegevens niet door derde partijen (bv andere websites) kunnen worden ingezien. Zelf kunt u de opgeslagen gegevens in de meeste browsers inzien via de Developers Toolbox. Raadpleeg hiervoor de Help van uw browser.
+Op dit moment worden de gegevens als platte tekst opgeslagen in de localStorage van uw browser. Het sandbox-beveiligingsmodel van uw browser zorgt ervoor dat deze gegevens niet door derde partijen (bv. andere websites) kunnen worden ingezien. Zelf kunt u de opgeslagen gegevens in de meeste browsers inzien via de Developers Toolbox. Raadpleeg hiervoor de Help van uw browser.
 
 <div class="alert alert-warning" role="alert">**Let op!**
 De gegevens in de localStorage worden (meestal) verwijderd als u de 'Tijdelijke Internetbestanden' leegt. Het wordt dus ten zeerste aangeraden om aan het eind van elke sessie een backup te maken van de gegevens.
@@ -69,9 +69,9 @@ De gegevens in de localStorage worden (meestal) verwijderd als u de 'Tijdelijke 
 
 ### Hoe maak ik een backup?
 
-Om een backup te maken klikt u in de bovenste menu balk op ' Backup', vervolgens op 'Download Database'. Er wordt automatisch een zip bestand met daarin de gehele database gedownload.
+Om een backup te maken klikt u in de bovenste menubalk op 'Backup', vervolgens op 'Download Database'. Er wordt automatisch een zipbestand met daarin de gehele database gedownload.
 
-Om een database terug te zetten klikt u weer op ' Backup' en vervolgens klikt u op 'Kies Bestand' onder 'Restore Database'. In de popup die verschijnt selecteert u een eerder gedownload zip bestand met daarin de backup van de database. De backup wordt na selectie direct teruggezet.
+Om een database terug te zetten klikt u weer op 'Backup' en vervolgens klikt u op 'Kies Bestand' onder 'Restore Database'. In de pop-up die verschijnt, selecteert u een eerder gedownload zipbestand met daarin de backup van de database. De backup wordt na selectie direct teruggezet.
 
 <div class="alert alert-warning" role="alert">**Let op!**
 Het wordt ten zeerste aangeraden om aan het eind van elke sessie een backup te maken van de gegevens. Zie ook [Hoe veilig zijn de opgeslagen gegevens?](#veilig).
@@ -80,11 +80,11 @@ Het wordt ten zeerste aangeraden om aan het eind van elke sessie een backup te m
 
 <a name="loonnummer"></a>
 
-### Wat is mijn loonheffingsnummer?
+### Wat is mijn loonheffingennummer?
 
-Als u loon gaat uitbetalen moet u zich aanmelden bij de belastingdienst als werkgever. Dit kunt u met behulp van dit formulier doen: [Melding Loonheffingen Aanmelding Werkgever](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/melding_loonheffingen_aanmelding_werkgever)
+Als u loon gaat uitbetalen, moet u zich aanmelden bij de Belastingdienst als werkgever. Dit kunt u met behulp van dit formulier doen: [Melding Loonheffingen Aanmelding Werkgever](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/melding_loonheffingen_aanmelding_werkgever).
 
-Het is ook aan te raden om het Handboek Loonheffingen door te nemen, zie hier voor het [stappenplan](https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html). Met name Stap 3 is belangrijk aandachtig door te nemen.
+Het is ook aan te raden om het Handboek Loonheffingen door te nemen; zie hiervoor het [stappenplan](https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html). Het is met name belangrijk om stap 3 aandachtig door te nemen.
 
 
 
@@ -92,19 +92,19 @@ Het is ook aan te raden om het Handboek Loonheffingen door te nemen, zie hier vo
 
 ### Wat is een inkomstenverhouding?
 
-Simpel gezegd, een inkomstenverhouding is meestal gelijk aan de dienstbetrekking. De combinatie van loonheffingsnummer, burger service nummer van de werknemer en het nummer inkomstenverhouding moet uniek zijn. U kunt dus meerdere inkomstenverhoudingen met een werknemer hebben.
+Simpel gezegd is een inkomstenverhouding meestal gelijk aan de dienstbetrekking. De combinatie van het loonheffingennummer, het burgerservicenummer van de werknemer en het nummer inkomstenverhouding moet uniek zijn. U kunt dus meerdere inkomstenverhoudingen met één werknemer hebben.
 
-Voor meer informatie zie het Handboek Loonheffingen [Stap 3.4](https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_3_loonadministratie_aanleggen.html#HL-03.4)
+Zie voor meer informatie het Handboek Loonheffingen, [stap 3.4](https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_3_loonadministratie_aanleggen.html#HL-03.4).
 
 
 
 <a name="aangifte"></a>
 
-### Hoe doe ik aangifte bij de belastingdienst?
+### Hoe doe ik aangifte bij de Belastingdienst?
 
-U kunt gebruik maken van het Aangifte programma loonheffingen van de belastingdienst. Dit programma kunt u downloaden op www.belastingdienst.nl nadat u bent ingelogd op 'Inloggen voor ondernemers'.
+U kunt gebruikmaken van het aangifteprogramma loonheffingen van de Belastingdienst. Dit programma kunt u downloaden op www.belastingdienst.nl nadat u bent ingelogd op 'Inloggen voor ondernemers'.
 
-Voor meer informatie zie het Handboek Loonheffingen [Stap 11.2.1](https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_11_loonheffingen_aangeven_en_betalen.html#HL-d108e303)
+Zie voor meer informatie het Handboek Loonheffingen, [stap 11.2.1](https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan-stap_11_loonheffingen_aangeven_en_betalen.html#HL-d108e303).
 
 
 
@@ -112,19 +112,19 @@ Voor meer informatie zie het Handboek Loonheffingen [Stap 11.2.1](https://www.be
 
 ### Nog te doen
 
-De volgende punten staan nog op onze verlanglijst om te implementeren, suggesties en/of hulp hierbij zijn welkom!
+De volgende punten staan nog op onze verlanglijst om te implementeren; suggesties en/of hulp hierbij zijn welkom!
 
-☐ Unit tests
-☐ Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv eenmalige uitbetaling toevoegen)
+☐ Unittests
+☐ Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv. een eenmalige uitbetaling toevoegen)
 ☐ Kilometervergoeding aanpassen, rekening houdend met de onbelaste grondslag
 ☐ Bijtelling van leaseauto toevoegen
 ☐ Aftrekposten toevoegen
 ☐ Berekeningen voor werknemersverzekeringen toevoegen?
-☐ Encrypt de backups
-☐ Encrypt de database
-☐ Mogelijkheid toevoegen om (encrypted) database op te slaan in een remote object store
-☐ Automatische versie check toevoegen
-☐ Automatisch aangite doen via Digipoort, zie oa stap 11.2.1 in het handboek loonheffingen
+☐ Backups versleutelen
+☐ Database versleutelen
+☐ Mogelijkheid toevoegen om de (versleutelde) database op te slaan in een remote object store
+☐ Automatische versiecontrole toevoegen
+☐ Automatisch aangifte doen via Digipoort, zie o.a. stap 11.2.1 in het Handboek Loonheffingen
 
 
 
@@ -132,7 +132,7 @@ De volgende punten staan nog op onze verlanglijst om te implementeren, suggestie
 
 ### Licentie
 
-Door gebruik te maken van deze tool gaat u akkoord met de licentie
+Door gebruik te maken van deze tool gaat u akkoord met de licentie.
 
 VrijLoon
 Copyright (C) 2017 Pndtech BV

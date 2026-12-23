@@ -28,7 +28,7 @@ body {
  * Sidebar
  */
 
-/* Hide for mobile, show later */
+/* Hidden by default, shown by the media queries below */
 .sidebar {
     display: none;
 }

@@ -42,7 +42,7 @@
                 //34: 'Uitkering in het kader van de Wet inkomensvoorziening oudere en gedeeltelijk arbeidsongeschikte werkloze werknemers (IOAW)',
                 //35: 'Vervolguitkering in het kader van de Nieuwe Werkloosheidswet (nWW)',
                 //36: 'Uitkering in het kader van de Wet arbeidsongeschiktheidsverzekering zelfstandigen (Waz)',
-                //37: 'Wet werk en arbeidsongeschiktheidsvoorziening jonggehandicapten (Wet Wajong)',
+                //37: 'Wet arbeidsongeschiktheidsvoorziening jonggehandicapten (Wajong)',
                 //38: 'Samenloop (gelijktijdig of volgtijdelijk) van uitkeringen van Wet Wajong met Waz, WAO/IVA of WGA',
                 //39: 'Uitkering in het kader van de Regeling inkomensvoorziening volledig arbeidsongeschikten (IVA)',
                 //40: 'Uitkering in het kader van de Regeling werkhervatting gedeeltelijk arbeidsgeschikten (WGA)',
@@ -186,7 +186,7 @@
             ],
         },
 
-        // Would have preferred string literals, but IE doesnt get that (Edge does)
+        // Would have preferred template literals, but IE doesn't support those (Edge does)
         loonstaatTemplate: (function () {
             var i= 1;
             /* @preserve
@@ -254,7 +254,7 @@
                 </div>
                 <div class="col-xs-6">
                     <div class="row">
-                        <div class="col-xs-6">Loonheffingennummer</div>
+                        <div class="col-xs-6">Loonheffingennummer:</div>
                         <div class="col-xs-6">{{> werkgever.nummer }}</div>
                     </div>
                 </div>
@@ -321,7 +321,7 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-8">
-                            Loon voor de loonbelasting/ volksverzekeringen<br/>
+                            Loon voor de loonbelasting/volksverzekeringen<br/>
                             <small>kolom 14</small>
                         </div>
                         <div class="col-xs-4">
@@ -348,7 +348,7 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-8">
-                            Ingehouden loonbelasting/ premie volksverzekeringen<br/>
+                            Ingehouden loonbelasting/premie volksverzekeringen<br/>
                             <small>kolom 15</small>
                         </div>
                         <div class="col-xs-4">
@@ -456,7 +456,7 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-8">
-                            Levensloop verlofkorting<br/>
+                            Levensloopverlofkorting<br/>
                             <small>kolom 19</small>
                         </div>
                         <div class="col-xs-4">
