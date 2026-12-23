@@ -363,7 +363,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Loonheffingskorting:</div>
-                                    <div class="col-xs-6">{{> inkomstenverhouding.loonheffingsKorting ? 'Ja' : 'Nee' }}</div>
+                                    <div class="col-xs-6">{{> inkomstenverhouding.loonheffingsKorting == '1' ? 'Ja' : 'Nee' }}</div>
                                 </div>
                             </div>
                         </div>
@@ -545,7 +545,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 Loonheffingskorting
                             </div>
                             <div class="col-xs-8">
-                                {{if inkomstenverhouding.loonheffingsKorting }}Ja{{else}}Nee{{/if}}
+                                {{if inkomstenverhouding.loonheffingsKorting == '1' }}Ja{{else}}Nee{{/if}}
                             </div>
                         </div>
 
@@ -804,7 +804,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Loonheffingskorting</div>
-                                    <div class="col-xs-6">{{if inkomstenverhouding.loonheffingsKorting }}Ja{{else}}Nee{{/if}}</div>
+                                    <div class="col-xs-6">{{if inkomstenverhouding.loonheffingsKorting == '1' }}Ja{{else}}Nee{{/if}}</div>
                                 </div>
                             </div>
 

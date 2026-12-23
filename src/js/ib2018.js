@@ -273,7 +273,7 @@
                     Loonheffingskorting
                 </div>
                 <div class="col-xs-8">
-                    {{if inkomstenverhouding.loonheffingsKorting }}Ja{{else}}Nee{{/if}}
+                    {{if inkomstenverhouding.loonheffingsKorting == '1' }}Ja{{else}}Nee{{/if}}
                 </div>
             </div>
             <br/>
