@@ -1,15 +1,17 @@
 # Vrij Loon
 
-*   [Wat is Vrij Loon?](#wat)
-*   [Hoe werkt dit, wat moet ik doen?](#hoe)
-*   [Waar worden mijn gegevens opgeslagen?](#database)
-*   [Hoe veilig zijn de opgeslagen gegevens?](#veilig)
-*   [Hoe maak ik een backup?](#backup)
-*   [Wat is mijn loonheffingennummer?](#loonnummer)
-*   [Wat is een inkomstenverhouding?](#inkverh)
-*   [Hoe doe ik aangifte bij de Belastingdienst?](#aangifte)
-*   [Nog te doen](#todo)
-*   [Licentie](#license)
+- [Vrij Loon](#vrij-loon)
+    - [Wat is Vrij Loon?](#wat-is-vrij-loon)
+    - [Hoe werkt Vrij Loon, wat moet ik doen?](#hoe-werkt-vrij-loon-wat-moet-ik-doen)
+    - [Voor softwareontwikkelaars: hoe maak ik een release van een nieuwe versie?](#voor-softwareontwikkelaars-hoe-maak-ik-een-release-van-een-nieuwe-versie)
+    - [Waar worden mijn gegevens opgeslagen?](#waar-worden-mijn-gegevens-opgeslagen)
+    - [Hoe veilig zijn de opgeslagen gegevens?](#hoe-veilig-zijn-de-opgeslagen-gegevens)
+    - [Hoe maak ik een backup?](#hoe-maak-ik-een-backup)
+    - [Wat is mijn loonheffingennummer?](#wat-is-mijn-loonheffingennummer)
+    - [Wat is een inkomstenverhouding?](#wat-is-een-inkomstenverhouding)
+    - [Hoe doe ik aangifte bij de Belastingdienst?](#hoe-doe-ik-aangifte-bij-de-belastingdienst)
+    - [Nog te doen](#nog-te-doen)
+    - [Licentie](#licentie)
 
 <a name="wat"></a>
 
@@ -134,7 +136,10 @@ De volgende punten staan nog op onze verlanglijst om te implementeren; suggestie
 Door gebruik te maken van deze tool gaat u akkoord met de licentie.
 
 VrijLoon
-Copyright (C) 2017 Pndtech BV
+
+Copyright &copy; 2017 Pndtech BV
+
+Copyright &copy; 2023-2026 Effisoft BV
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
