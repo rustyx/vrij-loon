@@ -295,10 +295,10 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
 
                     <script id="tmpl-overzicht" type="text/x-jsrender">
                         <h1>
-                          {{:titel}} {{:jaar}}
+                          {{>titel}} {{>jaar}}
 
                           {{if periode != 12}}
-                            <small>periode {{:periode}}</small>
+                            <small>periode {{>periode}}</small>
                           {{/if}}
                         </h1>
 
@@ -308,31 +308,31 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
 
                                 <div class="row">
                                     <div class="col-xs-7">Naam en voorletters:</div>
-                                    <div class="col-xs-5">{{: werknemer.voorletters }} {{: werknemer.naam }}</div>
+                                    <div class="col-xs-5">{{> werknemer.voorletters }} {{> werknemer.naam }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Burgerservicenummer (BSN):</div>
-                                    <div class="col-xs-5">{{: werknemer.bsn }}</div>
+                                    <div class="col-xs-5">{{> werknemer.bsn }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Adres:</div>
-                                    <div class="col-xs-5">{{: werknemer.straat }} {{: werknemer.huisnummer }} {{: werknemer.toevoeging }}</div>
+                                    <div class="col-xs-5">{{> werknemer.straat }} {{> werknemer.huisnummer }} {{> werknemer.toevoeging }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Postcode:</div>
-                                    <div class="col-xs-5">{{: werknemer.postcode }}</div>
+                                    <div class="col-xs-5">{{> werknemer.postcode }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Woonplaats:</div>
-                                    <div class="col-xs-5">{{: werknemer.plaats }}</div>
+                                    <div class="col-xs-5">{{> werknemer.plaats }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Land:</div>
-                                    <div class="col-xs-5">{{: werknemer.land }}</div>
+                                    <div class="col-xs-5">{{> werknemer.land }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Geboortedatum:</div>
-                                    <div class="col-xs-5">{{: werknemer.geboorteDatum }}</div>
+                                    <div class="col-xs-5">{{> werknemer.geboorteDatum }}</div>
                                 </div>
                             </div>
                             <div class="col-xs-6">
@@ -340,30 +340,30 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
 
                                 <div class="row">
                                     <div class="col-xs-6">Naam:</div>
-                                    <div class="col-xs-6">{{: werkgever.naam }}</div>
+                                    <div class="col-xs-6">{{> werkgever.naam }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Adres:</div>
-                                    <div class="col-xs-6">{{: werkgever.adres }}</div>
+                                    <div class="col-xs-6">{{> werkgever.adres }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Postcode:</div>
-                                    <div class="col-xs-6">{{: werkgever.postcode }}</div>
+                                    <div class="col-xs-6">{{> werkgever.postcode }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Woonplaats:</div>
-                                    <div class="col-xs-6">{{: werkgever.plaats }}</div>
+                                    <div class="col-xs-6">{{> werkgever.plaats }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">&nbsp;</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Loonheffingennummer</div>
-                                    <div class="col-xs-6">{{: werkgever.nummer }}</div>
+                                    <div class="col-xs-6">{{> werkgever.nummer }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Loonheffingskorting</div>
-                                    <div class="col-xs-6">{{: inkomstenverhouding.loonheffingsKorting ? 'Ja' : 'Nee' }}</div>
+                                    <div class="col-xs-6">{{> inkomstenverhouding.loonheffingsKorting ? 'Ja' : 'Nee' }}</div>
                                 </div>
                             </div>
                         </div>
@@ -467,7 +467,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     </script>
 
                     <script id="tmpl-loonstaat" type="text/x-jsrender">
-                        <h1>Loonstaat {{:jaar}} <small>periode {{:periode}}, werknemer {{: werknemer.nummer }} / {{: inkomstenverhouding.nummer}}</small></h1>
+                        <h1>Loonstaat {{>jaar}} <small>periode {{>periode}}, werknemer {{> werknemer.nummer }} / {{> inkomstenverhouding.nummer}}</small></h1>
 
                         <div class="row">
                             <div class="col-xs-6">
@@ -475,31 +475,31 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
 
                                 <div class="row">
                                     <div class="col-xs-7">Naam en voorletters:</div>
-                                    <div class="col-xs-5">{{: werknemer.voorletters }} {{: werknemer.naam }}</div>
+                                    <div class="col-xs-5">{{> werknemer.voorletters }} {{> werknemer.naam }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Burgerservicenummer (BSN):</div>
-                                    <div class="col-xs-5">{{: werknemer.bsn }}</div>
+                                    <div class="col-xs-5">{{> werknemer.bsn }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Adres:</div>
-                                    <div class="col-xs-5">{{: werknemer.straat }} {{: werknemer.huisnummer }} {{: werknemer.toevoeging }}</div>
+                                    <div class="col-xs-5">{{> werknemer.straat }} {{> werknemer.huisnummer }} {{> werknemer.toevoeging }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Postcode:</div>
-                                    <div class="col-xs-5">{{: werknemer.postcode }}</div>
+                                    <div class="col-xs-5">{{> werknemer.postcode }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Woonplaats:</div>
-                                    <div class="col-xs-5">{{: werknemer.plaats }}</div>
+                                    <div class="col-xs-5">{{> werknemer.plaats }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Land:</div>
-                                    <div class="col-xs-5">{{: werknemer.land }}</div>
+                                    <div class="col-xs-5">{{> werknemer.land }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-7">Geboortedatum:</div>
-                                    <div class="col-xs-5">{{: werknemer.geboorteDatum }}</div>
+                                    <div class="col-xs-5">{{> werknemer.geboorteDatum }}</div>
                                 </div>
                             </div>
                             <div class="col-xs-6">
@@ -507,19 +507,19 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
 
                                 <div class="row">
                                     <div class="col-xs-6">Naam:</div>
-                                    <div class="col-xs-6">{{: werkgever.naam }}</div>
+                                    <div class="col-xs-6">{{> werkgever.naam }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Adres:</div>
-                                    <div class="col-xs-6">{{: werkgever.adres }}</div>
+                                    <div class="col-xs-6">{{> werkgever.adres }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Postcode:</div>
-                                    <div class="col-xs-6">{{: werkgever.postcode }}</div>
+                                    <div class="col-xs-6">{{> werkgever.postcode }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Woonplaats:</div>
-                                    <div class="col-xs-6">{{: werkgever.plaats }}</div>
+                                    <div class="col-xs-6">{{> werkgever.plaats }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">&nbsp;</div>
@@ -529,7 +529,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Loonheffingennummer</div>
-                                    <div class="col-xs-6">{{: werkgever.nummer }}</div>
+                                    <div class="col-xs-6">{{> werkgever.nummer }}</div>
                                 </div>
                             </div>
                         </div>
@@ -568,8 +568,8 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <tbody>
                                 {{for rows}}
                                 <tr>
-                                    <td class="l">{{:tijdvak}}</td>
-                                    <td>{{:kolom2}}</td>
+                                    <td class="l">{{>tijdvak}}</td>
+                                    <td>{{>kolom2}}</td>
                                     <td>{{nf kolom3 /}}</td>
                                     <td>{{nf kolom4 /}}</td>
                                     <td>{{nf kolom5 /}}</td>
@@ -597,7 +597,7 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                             <tbody>
                                 {{for rows}}
                                 <tr>
-                                    <td class="l">{{:tijdvak}}</td>
+                                    <td class="l">{{>tijdvak}}</td>
                                     <td>{{nf kolom15 /}}</td>
                                     <td>{{nf kolom16 /}}</td>
                                     <td>{{nf kolom17 /}}</td>
@@ -611,21 +611,21 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                     </script>
 
                     <script id="tmpl-loonstrook" type="text/x-jsrender">
-                        <h1>Salarisspecificatie {{: kolom1 }}</h1>
+                        <h1>Salarisspecificatie {{> kolom1 }}</h1>
 
                         <hr class="divider">
 
                         <div class="row">
                             <div class="col-xs-6">
-                            {{: werkgever.naam }}<br/>
-                            {{: werkgever.adres }}<br/>
-                            {{: werkgever.postcode }} {{: werkgever.plaats }}<br/>
+                            {{> werkgever.naam }}<br/>
+                            {{> werkgever.adres }}<br/>
+                            {{> werkgever.postcode }} {{> werkgever.plaats }}<br/>
                             </div>
                             <div class="col-xs-6">
-                            {{: werknemer.voorletters }} {{: werknemer.naam }}<br/>
-                            {{: werknemer.straat }} {{: werknemer.huisnummer }} {{: werknemer.toevoeging }}<br/>
-                            {{: werknemer.postcode }} {{: werknemer.plaats }}<br/>
-                            {{: werknemer.land }}
+                            {{> werknemer.voorletters }} {{> werknemer.naam }}<br/>
+                            {{> werknemer.straat }} {{> werknemer.huisnummer }} {{> werknemer.toevoeging }}<br/>
+                            {{> werknemer.postcode }} {{> werknemer.plaats }}<br/>
+                            {{> werknemer.land }}
                             </div>
                         </div>
 
@@ -744,35 +744,35 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 <strong>Persoonsgegevens</strong>
                                 <!-- div class="row">
                                     <div class="col-xs-6">Werkgever</div>
-                                    <div class="col-xs-6">{{: werkgever.naam }}</div>
+                                    <div class="col-xs-6">{{> werkgever.naam }}</div>
                                 </div -->
                                 <div class="row">
                                     <div class="col-xs-6">Werknemer</div>
-                                    <div class="col-xs-6">{{: werknemer.voorletters }} {{: werknemer.naam }}</div>
+                                    <div class="col-xs-6">{{> werknemer.voorletters }} {{> werknemer.naam }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Functie</div>
-                                    <div class="col-xs-6">{{: inkomstenverhouding.functie }}</div>
+                                    <div class="col-xs-6">{{> inkomstenverhouding.functie }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">BSN</div>
-                                    <div class="col-xs-6">{{: werknemer.bsn }}</div>
+                                    <div class="col-xs-6">{{> werknemer.bsn }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Werknemersnummer</div>
-                                    <div class="col-xs-6">{{: werknemer.nummer }}</div>
+                                    <div class="col-xs-6">{{> werknemer.nummer }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Geboortedatum</div>
-                                    <div class="col-xs-6">{{: werknemer.geboorteDatum.split('-').reverse().join('-') }}</div>
+                                    <div class="col-xs-6">{{> werknemer.geboorteDatum.split('-').reverse().join('-') }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Datum in dienst</div>
-                                    <div class="col-xs-6">{{: inkomstenverhouding.datumInDienst.split('-').reverse().join('-') }}</div>
+                                    <div class="col-xs-6">{{> inkomstenverhouding.datumInDienst.split('-').reverse().join('-') }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Verwerkingsdatum</div>
-                                    <div class="col-xs-6">{{: verwerkingsdatum || vandaag }}</div>
+                                    <div class="col-xs-6">{{> verwerkingsdatum || vandaag }}</div>
                                 </div>
                             </div>
 
@@ -780,11 +780,11 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 <strong>Vaste gegevens</strong>
                                 <div class="row">
                                     <div class="col-xs-6">Boekjaar</div>
-                                    <div class="col-xs-6">{{: jaar }}</div>
+                                    <div class="col-xs-6">{{> jaar }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Periode</div>
-                                    <div class="col-xs-6">{{: periode }}</div>
+                                    <div class="col-xs-6">{{> periode }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Uurloon</div>
@@ -796,11 +796,11 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Tabel</div>
-                                    <div class="col-xs-6">{{: ibDitJaar.codes.tabelKleur[inkomstenverhouding.tabelKleur] }}</div>
+                                    <div class="col-xs-6">{{> ibDitJaar.codes.tabelKleur[inkomstenverhouding.tabelKleur] }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Tijdvak</div>
-                                    <div class="col-xs-6">{{: ibDitJaar.codes.tijdvakSoort[inkomstenverhouding.tijdvakSoort].replace('Loon per ', '') }}</div>
+                                    <div class="col-xs-6">{{> ibDitJaar.codes.tijdvakSoort[inkomstenverhouding.tijdvakSoort].replace('Loon per ', '') }}</div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xs-6">Heffingskorting</div>

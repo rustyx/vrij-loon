@@ -462,7 +462,7 @@
                     type = 'loonuitdraai';
                     message = '';
                     if(count.nieuw) message+= count.nieuw + ' loonuitdraaien gemaakt';
-                    if(count.nieuw && count.update) message+= ' &amp; ';
+                    if(count.nieuw && count.update) message+= ' & ';
                     if(count.update) message+= count.update + ' loonuitdraaien geupdate';
                 }
 
@@ -669,7 +669,7 @@
                 notification.css('display', 'none');
                 notification.html('<button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>');
                 if(title) notification.title = $('<h4/>').appendTo(notification).append($('<i/>').addClass('icon fa fa-' + icon)).append($('<span/>').text(' '+title));
-                if(message) notification.message = $('<p/>').html(message).appendTo(notification);
+                if(message) notification.message = $('<p/>').text(message).appendTo(notification);
                 parent.prepend(notification);
             } else {
                 clearTimeout(notification.data('closeTimeout'));
@@ -677,7 +677,7 @@
                 notification.removeClass('alert-danger alert-warning alert-success alert-info').addClass('alert-' + status);
                 $('h4 i').removeClass('fa-ban fa-success fa-warning fa-info').addClass('fa-' + icon);
                 if(title) $('h4 span', notification).text(title);
-                if(message) $('p', notification).html(message);
+                if(message) $('p', notification).text(message);
 
             }
             notification.show('fast');
@@ -694,7 +694,7 @@
             dbs = JSON.parse(dbs);
 
             if(dbs.werkgever && dbs.werknemer && dbs.inkomstenverhouding && dbs.loonuitdraai) {
-                for(var dbname in dbs) {
+                for(var dbname in db) {
                     db[dbname]().remove();
                     window.localStorage.setItem('taffy_vrij-loon.'+dbname, '');
 

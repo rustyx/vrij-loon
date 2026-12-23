@@ -193,8 +193,8 @@
         loonstaatTemplate: (function () {
             var i= 1;
             /* @preserve
-            <h1>Loonstaat 2017 <small>periode {{:periode}}, werknemer {{: werknemer.nummer }} / {{: inkomstenverhouding.nummer}}</small></h1>
-            <p>Kalenderjaar: {{:jaar}}</p>
+            <h1>Loonstaat 2017 <small>periode {{>periode}}, werknemer {{> werknemer.nummer }} / {{> inkomstenverhouding.nummer}}</small></h1>
+            <p>Kalenderjaar: {{>jaar}}</p>
 
             <hr class="divider">
 
@@ -204,27 +204,27 @@
 
                     <div class="row">
                         <div class="col-xs-7">Naam en voorletters:</div>
-                        <div class="col-xs-5">{{: werknemer.voorletters }} {{: werknemer.naam }}</div>
+                        <div class="col-xs-5">{{> werknemer.voorletters }} {{> werknemer.naam }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-7">Burgerservicenummer (BSN):</div>
-                        <div class="col-xs-5">{{: werknemer.bsn }}</div>
+                        <div class="col-xs-5">{{> werknemer.bsn }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-7">Adres:</div>
-                        <div class="col-xs-5">{{: werknemer.straat }} {{: werknemer.huisnummer }} {{: werknemer.toevoeging }}</div>
+                        <div class="col-xs-5">{{> werknemer.straat }} {{> werknemer.huisnummer }} {{> werknemer.toevoeging }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-7">Postcode:</div>
-                        <div class="col-xs-5">{{: werknemer.postcode }}</div>
+                        <div class="col-xs-5">{{> werknemer.postcode }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-7">Woonplaats:</div>
-                        <div class="col-xs-5">{{: werknemer.plaats }}</div>
+                        <div class="col-xs-5">{{> werknemer.plaats }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-7">Land:</div>
-                        <div class="col-xs-5">{{: werknemer.land }}</div>
+                        <div class="col-xs-5">{{> werknemer.land }}</div>
                     </div>
                 </div>
                 <div class="col-xs-6">
@@ -232,19 +232,19 @@
 
                     <div class="row">
                         <div class="col-xs-6">Naam:</div>
-                        <div class="col-xs-6">{{: werkgever.naam }}</div>
+                        <div class="col-xs-6">{{> werkgever.naam }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6">Adres:</div>
-                        <div class="col-xs-6">{{: werkgever.adres }}</div>
+                        <div class="col-xs-6">{{> werkgever.adres }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6">Postcode:</div>
-                        <div class="col-xs-6">{{: werkgever.postcode }}</div>
+                        <div class="col-xs-6">{{> werkgever.postcode }}</div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6">Woonplaats:</div>
-                        <div class="col-xs-6">{{: werkgever.plaats }}</div>
+                        <div class="col-xs-6">{{> werkgever.plaats }}</div>
                     </div>
                 </div>
             </div>
@@ -252,13 +252,13 @@
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-7">Geboortedatum:</div>
-                        <div class="col-xs-5">{{: werknemer.geboorteDatum }}</div>
+                        <div class="col-xs-5">{{> werknemer.geboorteDatum }}</div>
                     </div>
                 </div>
                 <div class="col-xs-6">
                     <div class="row">
                         <div class="col-xs-6">Loonheffingennummer</div>
-                        <div class="col-xs-6">{{: werkgever.nummer }}</div>
+                        <div class="col-xs-6">{{> werkgever.nummer }}</div>
                     </div>
                 </div>
             </div>
@@ -290,7 +290,7 @@
                             <small>kolom 1</small>
                         </div>
                         <div class="col-xs-4">
-                            {{: kolom1 }}
+                            {{> kolom1 }}
                         </div>
                     </div>
                 </div>
@@ -317,7 +317,7 @@
                             <small>kolom 2</small>
                         </div>
                         <div class="col-xs-4">
-                            {{: kolom2 }}
+                            {{> kolom2 }}
                         </div>
                     </div>
                 </div>
