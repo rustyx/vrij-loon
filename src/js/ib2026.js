@@ -151,16 +151,16 @@
             niet: [
                 { bovenGrens: 11965, percentage: 8.324 },
                 { bovenGrens: 25845, bedrag: function(inkomen) { return 996 + 0.31009 * (inkomen - tarief.arbeidsKorting.niet[0].bovenGrens + 1); } },
-                { bovenGrens: 45592, bedrag: function(inkomen) { return 4304 + 0.01950 * (inkomen - tarief.arbeidsKorting.niet[1].bovenGrens + 1); } },
-                { bovenGrens: 132290, bedrag: function(inkomen) { return 5685 - 0.06510 * (inkomen - tarief.arbeidsKorting.niet[2].bovenGrens + 1); } },
+                { bovenGrens: 45592, bedrag: function(inkomen) { return 5300 + 0.01950 * (inkomen - tarief.arbeidsKorting.niet[1].bovenGrens + 1); } },
+                { bovenGrens: 132920, bedrag: function(inkomen) { return 5685 - 0.06510 * (inkomen - tarief.arbeidsKorting.niet[2].bovenGrens + 1); } },
                 { bedrag: 0 },
             ],
             in: false,
             voor: [
                 { bovenGrens: 11965, percentage: 4.156 },
                 { bovenGrens: 25845, bedrag: function(inkomen) { return 498 + 0.15483 * (inkomen - tarief.arbeidsKorting.niet[0].bovenGrens + 1); } },
-                { bovenGrens: 45592, bedrag: function(inkomen) { return 2149 + 0.00974 * (inkomen - tarief.arbeidsKorting.niet[1].bovenGrens + 1); } },
-                { bovenGrens: 132290, bedrag: function(inkomen) { return 2840 - 0.03250 * (inkomen - tarief.arbeidsKorting.niet[2].bovenGrens + 1); } },
+                { bovenGrens: 45592, bedrag: function(inkomen) { return 2647 + 0.00974 * (inkomen - tarief.arbeidsKorting.niet[1].bovenGrens + 1); } },
+                { bovenGrens: 132920, bedrag: function(inkomen) { return 2840 - 0.03250 * (inkomen - tarief.arbeidsKorting.niet[2].bovenGrens + 1); } },
                 { bedrag: 0 },
             ],
         }
