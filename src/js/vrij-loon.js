@@ -23,7 +23,7 @@
         return format_number(number)
     });
 
-    var API, beschikbareJaren, laatsteJaar, gekozenJaar,
+    var API, beschikbareJaren, laatsteJaar, gekozenJaar, dropbox,
         db = { werkgever: null, werknemer: null, inkomstenverhouding: null, loonuitdraai: null };
 
     var maanden = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
@@ -497,6 +497,7 @@
                 }
                 API.tekenMenu(type);
                 API.initDashboard();
+                if(dropbox) dropbox.changed();
 
                 var notification = API.notification(false, message, 'success', API.container.find('.sidebar'))
 
@@ -726,6 +727,46 @@
 
                 API.container.find('[data-config="privacyUrl"]').removeClass('hidden').find('a').attr('href', url.href);
             }
+            if(config.dropbox !== undefined) this.startDropbox(config.dropbox);
+        },
+        startDropbox: function(config) {
+            if(!$.isPlainObject(config) || !/^[a-z0-9]+$/.test(config.appKey)) throw new Error('dropbox.appKey is geen app key van Dropbox');
+            if(!/^(https:\/\/[^\/]+|http:\/\/localhost(:\d+)?)\/([^?#]*\/)?$/.test(config.redirectUri)) {
+                throw new Error('dropbox.redirectUri is geen https-adres dat eindigt op een /');
+            }
+            // Dropbox returns only to that address, and another address has data of its own
+            if(window.location.href.indexOf(config.redirectUri) !== 0 || !window.VrijLoonDropboxApi.supported) return;
+
+            dropbox = $.fn.vrijLoon.dropbox({
+                container: API.container,
+                snapshot: function() {
+                    var empty = true;
+                    for(var dbname in db) empty = empty && !db[dbname]().count();
+                    return { json: API.packDatabase(), empty: empty };
+                },
+                // TaffyDB gives records a new ___id at each start
+                fingerprint: function(json) {
+                    var dbs = JSON.parse(json);
+                    return JSON.stringify(Object.keys(db).map(function(dbname) { return dbs[dbname]; }), function(name, value) {
+                        return name == '___id' || name == '___s' ? undefined : value;
+                    });
+                },
+                pack: function(json) {
+                    return API.createZip(API.backupName(), json, 'uint8array');
+                },
+                unpack: function(bytes) {
+                    return JSZip.loadAsync(bytes).then(function(zip) {
+                        return zip.file(/^vrijloon-backup-.*\.json$/)[0].async('string');
+                    });
+                },
+                restore: function(json) {
+                    if(!API.unpackDatabase(json)) throw new Error('De backup bevat geen geldige database van Vrij Loon');
+                    API.redraw();
+                },
+                notify: function(title, text, status) {
+                    API.notification(title, text, status, API.container.find('.main'));
+                }
+            }, config);
         },
         packDatabase: function() {
             var dbs = {};
@@ -767,22 +808,35 @@
                 if(teksten[dbname] !== null) window.localStorage.setItem('taffy_vrij-loon.'+dbname, teksten[dbname]);
             }
         },
+        backupName: function() {
+            var now = new Date();
+            return 'vrijloon-backup-'+now.getFullYear() +
+                                      zpad(now.getMonth() + 1) +
+                                      zpad(now.getDate()) +
+                                      zpad(now.getHours()) +
+                                      zpad(now.getMinutes()) +
+                                      zpad(now.getSeconds());
+        },
+        createZip: function(name, json, type) {
+            var zip = new JSZip();
+            zip.file(name + '.json', json);
+            return zip.generateAsync({type: type, compression: 'DEFLATE'});
+        },
         backup: function() {
-            var zip = new JSZip(),
-                now = new Date(),
-                name = 'vrijloon-backup-'+now.getFullYear() +
-                                        zpad(now.getMonth() + 1) +
-                                        zpad(now.getDate()) +
-                                        zpad(now.getHours()) +
-                                        zpad(now.getMinutes()) +
-                                        zpad(now.getSeconds());
-
-
-            zip.file(name + '.json', this.packDatabase() );
-            zip.generateAsync({type:"blob"}).then(function(content) {
+            var name = this.backupName();
+            this.createZip(name, this.packDatabase(), 'blob').then(function(content) {
                 // see FileSaver.js
                 saveAs(content, name +'.zip');
             });
+        },
+        // After a backup is restored
+        redraw: function() {
+            API.tekenMenu('werkgever');
+            API.tekenMenu('werknemer');
+            API.tekenMenu('inkomstenverhouding');
+            API.tekenMenu('loonuitdraai');
+
+            API.initDashboard();
         },
         restore: function() {
             // Geef melding
@@ -810,12 +864,8 @@
                                     });
                                 }, 3000)
 
-                                API.tekenMenu('werkgever');
-                                API.tekenMenu('werknemer');
-                                API.tekenMenu('inkomstenverhouding');
-                                API.tekenMenu('loonuitdraai');
-
-                                API.initDashboard();
+                                API.redraw();
+                                if(dropbox) dropbox.changed();
                             }
                         }).catch(function(e) {
                             API.notification('Backup terugzetten mislukt!', e.message, 'danger', API.container.find('.main'));

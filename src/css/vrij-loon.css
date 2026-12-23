@@ -59,6 +59,25 @@ body {
     margin: 3px 20px;
 }
 
+.dropbox-menu > li {
+    padding: 3px 20px;
+    white-space: nowrap;
+}
+
+.dropbox-menu > li > a {
+    color: inherit;
+}
+
+.dropbox-list {
+    max-height: 55vh;
+    margin-bottom: 10px;
+    overflow-y: auto;
+}
+
+.dropbox-versions {
+    margin: 0 0 10px 20px;
+}
+
 /* Sidebar navigation */
 .sidebar h4 > a {
     color: #000;

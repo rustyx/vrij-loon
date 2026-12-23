@@ -75,6 +75,16 @@
                           <li><a href="#" data-vrijloon-action="backup">Download Database</a></li>
                           <li role="separator" class="divider"></li>
                           <li><span>Restore Database</span><input type="file" id="restore" class="form-control" style="box-shadow: none;border:0" name="restore" /></li>
+                          <li role="separator" class="divider hidden" data-dropbox="menu"></li>
+                          <li class="hidden" data-dropbox="menu">
+                            <ul class="list-unstyled dropbox-menu">
+                              <li data-dropbox-when="connected" class="text-muted" data-dropbox="status" role="status"></li>
+                              <li data-dropbox-when="disconnected"><a href="#" data-dropbox-action="connect">Verbind met Dropbox</a></li>
+                              <li data-dropbox-when="connected"><a href="#" data-dropbox-action="restore">Terugzetten uit Dropbox</a></li>
+                              <li data-dropbox-when="connected"><a href="#" data-dropbox-action="password">Wachtwoord van de backup wijzigen</a></li>
+                              <li data-dropbox-when="connected"><a href="#" data-dropbox-action="disconnect">Dropbox ontkoppelen</a></li>
+                            </ul>
+                          </li>
                         </ul>
                     </li>
                     <li><a href="#" data-vrijloon-action="pagina" data-vrijloon-parameter="help"><i class="glyphicon glyphicon-question-sign"></i> Help</a></li>
@@ -95,6 +105,11 @@
             </div>
 
             <div class="col-sm-8 col-sm-offset-4 col-md-9 col-md-offset-3 main">
+                <div class="alert alert-warning hidden hidden-print" role="alert" data-dropbox="bar">
+                    <span data-dropbox="bar-text"></span>
+                    <button type="button" class="btn btn-default btn-sm" data-dropbox="bar-button"></button>
+                </div>
+
                 <div class="page hidden-print" data-page="dashboard">
                     <h1 class="page-header">Dashboard</h1>
 
@@ -125,6 +140,7 @@
                             <li><a href="#database">Waar worden mijn gegevens opgeslagen?</a></li>
                             <li><a href="#veilig">Hoe veilig zijn de opgeslagen gegevens?</a></li>
                             <li><a href="#backup">Hoe maak ik een backup?</a></li>
+                            <li><a href="#dropbox">Hoe werkt de backup naar Dropbox?</a></li>
                             <li><a href="#loonnummer">Wat is mijn loonheffingennummer?</a></li>
                             <li><a href="#inkverh">Wat is een inkomstenverhouding?</a></li>
                             <li><a href="#aangifte">Hoe doe ik aangifte bij de Belastingdienst?</a></li>
@@ -167,7 +183,7 @@
                             <ol>
                                 <li>Pas het versienummer in `package.json` en `package-lock.json` aan: `0.&lt;belastingjaar>.&lt;volgnummer>`, bijvoorbeeld `0.2027.1`.</li>
                                 <li>`npm ci`, `bower update`</li>
-                                <li>`grunt build`</li>
+                                <li>`npm test`, `grunt build`</li>
                                 <li>`git commit`, `git push`</li>
                                 <li>Upload (eventueel) de map `dist` naar uw webserver.</li>
                             </ol>
@@ -175,6 +191,11 @@
                                 Instellingen voor uw eigen website zet u in een bestand `config.json` naast `vrij-loon.html`; zie `config.example.json`.
                                 Dit bestand is niet verplicht, staat niet in git en is voor iedereen leesbaar: zet er geen geheimen in.
                                 Met `privacyUrl` verschijnt in het menu een link naar uw privacyverklaring.
+                            </p>
+                            <p>
+                                Met `dropbox` kunnen gebruikers een versleutelde backup in hun eigen Dropbox bewaren. Maak daarvoor in de App Console van Dropbox een app met toegang tot 'App folder',
+                                geef die de rechten `files.metadata.read`, `files.content.read` en `files.content.write`, sta 'public clients' (PKCE) toe en registreer het https-adres van de map met `vrij-loon.html` als redirect URI, met een `/` aan het eind.
+                                Zet de app key in `appKey` en precies datzelfde adres in `redirectUri`. Het app secret is niet nodig.
                             </p>
                             <p>
                                 Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`.
@@ -187,6 +208,7 @@
                             <h3>Waar worden mijn gegevens opgeslagen?</h3>
                             <p>
                                 Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer.
+                                Alleen als u zelf een <a href="#dropbox">backup naar Dropbox</a> instelt, gaat er een versleutelde kopie naar uw eigen Dropbox.
                             </p>
                         </div>
 
@@ -220,6 +242,30 @@
                                     <strong>Let op!</strong><br/>
                                     Het wordt ten zeerste aangeraden om aan het eind van elke sessie een backup te maken van de gegevens.
                                     Zie ook <a href="#veilig">Hoe veilig zijn de opgeslagen gegevens?</a>.
+                                </div>
+                            </p>
+                        </div>
+
+                        <div>
+                            <a name="dropbox"></a>
+                            <h3>Hoe werkt de backup naar Dropbox?</h3>
+                            <p>
+                                Niet elke website met Vrij Loon biedt dit aan. Zo ja, dan staat in het menu 'Backup' ook 'Verbind met Dropbox'.
+                                Vrij Loon krijgt alleen toegang tot een eigen map in uw Dropbox en bewaart daar na elke wijziging een backup.<br/>
+                                <br/>
+                                De backup wordt in uw browser versleuteld met een wachtwoord dat u bij het verbinden kiest. Uw browser onthoudt de sleutel, niet het wachtwoord.
+                                U hebt het wachtwoord weer nodig op een andere computer, in een andere browser of nadat u de gegevens van uw browser hebt gewist.<br/>
+                                <br/>
+                                Van elke dag waarop u iets wijzigt, blijft een backup bewaard. Met 'Terugzetten uit Dropbox' kiest u er een. Van de laatste 30 dagen kunt u ook elke tussentijdse backup kiezen; hoelang Dropbox die bewaart, hangt af van uw abonnement. Staan de gegevens in uw browser op dat moment nog niet in Dropbox, dan worden ze eerst bewaard.
+                                Een eerdere backup houdt het wachtwoord waarmee die is gemaakt, ook als u het later wijzigt. Vrij Loon verwijdert geen backups; dat kunt u zelf doen in Dropbox.<br/>
+                                <br/>
+                                De aanmelding bij Dropbox verloopt na enkele uren. U kunt dan gewoon doorwerken; een balk bovenaan meldt dat de backup niet is bijgewerkt en laat u opnieuw verbinden.
+                                Is de backup intussen vanaf een andere computer gewijzigd, dan kiest u zelf welke gegevens u houdt. Vrij Loon voegt ze niet samen.
+
+                                <div class="alert alert-warning" role="alert">
+                                    <strong>Let op!</strong><br/>
+                                    Niemand kan het wachtwoord herstellen. Bent u het kwijt en zijn ook de gegevens in uw browser weg, dan is de backup in Dropbox onbruikbaar.
+                                    Het zipbestand van 'Download Database' is niet versleuteld en heeft geen wachtwoord.
                                 </div>
                             </p>
                         </div>
@@ -871,6 +917,85 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
         </div>
     </div>
 
+    <div class="modal fade" data-dropbox="password" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form method="post">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Sluit"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title"></h4>
+                </div>
+                <div class="modal-body">
+                    <p data-dropbox="explanation"></p>
+                    <div class="alert alert-danger hidden" role="alert"></div>
+                    <!-- With this a password manager saves the password under a name the user recognizes -->
+                    <input type="text" class="hidden" name="username" autocomplete="username" value="Vrij Loon backup" readonly>
+                    <div class="form-group">
+                        <label for="backup-password">Wachtwoord</label>
+                        <input type="password" class="form-control" id="backup-password" name="password" required>
+                    </div>
+                    <div data-dropbox="new">
+                        <div class="form-group">
+                            <label for="backup-password2">Herhaal het wachtwoord</label>
+                            <input type="password" class="form-control" id="backup-password2" name="password2" autocomplete="new-password">
+                        </div>
+                        <div class="alert alert-warning">
+                            <strong>Bewaar dit wachtwoord goed.</strong>
+                            Niemand kan het herstellen. Zonder het wachtwoord is de backup in Dropbox onbruikbaar als de gegevens in deze browser verloren gaan.
+                        </div>
+                    </div>
+                    <a href="#" class="hidden" data-dropbox="forgotten">Wachtwoord vergeten? Vervang de backup door de gegevens in deze browser</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Annuleer</button>
+                    <button type="submit" class="btn btn-primary">Verder</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" data-dropbox="choice" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Sluit"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Backup in Dropbox</h4>
+                </div>
+                <div class="modal-body">
+                    <p data-dropbox="choice-text"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Later</button>
+                    <button type="button" class="btn btn-default" data-choice="replace">Backup vervangen</button>
+                    <button type="button" class="btn btn-primary" data-choice="restore">Terugzetten</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" data-dropbox="list" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form method="post">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Sluit"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Backup terugzetten uit Dropbox</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="dropbox-list" data-dropbox="items" role="radiogroup" aria-label="Backups"></div>
+                    <button type="button" class="btn btn-default btn-sm" data-dropbox="more">Toon oudere</button>
+                    <p class="help-block" data-dropbox="saved-first">Terugzetten vervangt de gegevens in deze browser. Staan die nog niet in Dropbox, dan worden ze eerst bewaard.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Annuleer</button>
+                    <button type="submit" class="btn btn-primary">Terugzetten</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" data-for="werkgever" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -1438,6 +1563,8 @@ along with this program.  If not, see &lt;http://www.gnu.org/licenses/>.</p>
     <script src="../bower_components/chart.js/dist/Chart.js"></script>
 
     <script src="js/vrij-loon.js"></script>
+    <script src="js/dropbox-api.js"></script>
+    <script src="js/dropbox.js"></script>
     <script src="js/ib2022.js"></script>
     <script src="js/ib2023.js"></script>
     <script src="js/ib2024.js"></script>

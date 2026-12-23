@@ -1,3 +1,7 @@
 {
-  "privacyUrl": "privacy.html"
+  "privacyUrl": "privacy.html",
+  "dropbox": {
+    "appKey": "UW-APP-KEY",
+    "redirectUri": "https://www.example.com/vrij-loon/"
+  }
 }

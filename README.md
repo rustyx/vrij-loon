@@ -8,6 +8,7 @@
 - [Waar worden mijn gegevens opgeslagen?](#database)
 - [Hoe veilig zijn de opgeslagen gegevens?](#veilig)
 - [Hoe maak ik een backup?](#backup)
+- [Hoe werkt de backup naar Dropbox?](#dropbox)
 - [Wat is mijn loonheffingennummer?](#loonnummer)
 - [Wat is een inkomstenverhouding?](#inkverh)
 - [Hoe doe ik aangifte bij de Belastingdienst?](#aangifte)
@@ -42,11 +43,13 @@ Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijz
 
 1. Pas het versienummer in `package.json` aan.
 2. `npm ci`, `bower update`
-3. `grunt build`
+3. `npm test`, `grunt build`
 4. `git commit`, `git push`
 5. Upload (eventueel) de map `dist` naar uw webserver.
 
 Instellingen voor uw eigen website zet u in een bestand `config.json` naast `vrij-loon.html`; zie `config.example.json`. Dit bestand is niet verplicht, staat niet in git en is voor iedereen leesbaar: zet er geen geheimen in. Met `privacyUrl` verschijnt in het menu een link naar uw privacyverklaring.
+
+Met `dropbox` kunnen gebruikers een versleutelde backup in hun eigen Dropbox bewaren. Maak daarvoor in de App Console van Dropbox een app met toegang tot 'App folder', geef die de rechten `files.metadata.read`, `files.content.read` en `files.content.write`, sta 'public clients' (PKCE) toe en registreer het https-adres van de map met `vrij-loon.html` als redirect URI, met een `/` aan het eind. Zet de app key in `appKey` en precies datzelfde adres in `redirectUri`. Het app secret is niet nodig.
 
 Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`. Tekst die alleen in de README moet staan, krijgt daar `class="hidden"`. Met `grunt readme` werkt u alleen de README bij.
 
@@ -54,7 +57,7 @@ Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de He
 
 ### Waar worden mijn gegevens opgeslagen?
 
-Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer.
+Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer. Alleen als u zelf een [backup naar Dropbox](#dropbox) instelt, gaat er een versleutelde kopie naar uw eigen Dropbox.
 
 <a name="veilig"></a>
 
@@ -75,6 +78,21 @@ Om een database terug te zetten klikt u weer op 'Backup' en vervolgens klikt u o
 
 **Let op!**  
 Het wordt ten zeerste aangeraden om aan het eind van elke sessie een backup te maken van de gegevens. Zie ook [Hoe veilig zijn de opgeslagen gegevens?](#veilig).
+
+<a name="dropbox"></a>
+
+### Hoe werkt de backup naar Dropbox?
+
+Niet elke website met Vrij Loon biedt dit aan. Zo ja, dan staat in het menu 'Backup' ook 'Verbind met Dropbox'. Vrij Loon krijgt alleen toegang tot een eigen map in uw Dropbox en bewaart daar na elke wijziging een backup.
+
+De backup wordt in uw browser versleuteld met een wachtwoord dat u bij het verbinden kiest. Uw browser onthoudt de sleutel, niet het wachtwoord. U hebt het wachtwoord weer nodig op een andere computer, in een andere browser of nadat u de gegevens van uw browser hebt gewist.
+
+Van elke dag waarop u iets wijzigt, blijft een backup bewaard. Met 'Terugzetten uit Dropbox' kiest u er een. Van de laatste 30 dagen kunt u ook elke tussentijdse backup kiezen; hoelang Dropbox die bewaart, hangt af van uw abonnement. Staan de gegevens in uw browser op dat moment nog niet in Dropbox, dan worden ze eerst bewaard. Een eerdere backup houdt het wachtwoord waarmee die is gemaakt, ook als u het later wijzigt. Vrij Loon verwijdert geen backups; dat kunt u zelf doen in Dropbox.
+
+De aanmelding bij Dropbox verloopt na enkele uren. U kunt dan gewoon doorwerken; een balk bovenaan meldt dat de backup niet is bijgewerkt en laat u opnieuw verbinden. Is de backup intussen vanaf een andere computer gewijzigd, dan kiest u zelf welke gegevens u houdt. Vrij Loon voegt ze niet samen.
+
+**Let op!**  
+Niemand kan het wachtwoord herstellen. Bent u het kwijt en zijn ook de gegevens in uw browser weg, dan is de backup in Dropbox onbruikbaar. Het zipbestand van 'Download Database' is niet versleuteld en heeft geen wachtwoord.
 
 <a name="loonnummer"></a>
 
