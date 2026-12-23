@@ -17,7 +17,7 @@
 
 Vrij Loon is een open programma dat door iedereen vrij gebruikt kan worden om loonstaten en loonstroken te maken die u moet bijhouden als u een eigen loonadministratie beheert. Alhoewel het project begon als een test om nieuwe technieken uit te proberen, is het wel de bedoeling dat Vrij Loon een correct (maar vooralsnog beperkt) alternatief biedt voor betaalde diensten.
 
-Vooralsnog wordt eigenlijk alleen een DGA-loon zonder werknemersverzekeringen, aftrekposten en bijtelling ondersteund. Hulp bij het implementeren van ontbrekende berekeningen wordt zeer op prijs gesteld.
+Vooralsnog wordt eigenlijk alleen een DGA-loon zonder werknemersverzekeringen en zonder aftrekposten ondersteund. Hulp bij het implementeren van ontbrekende berekeningen wordt zeer op prijs gesteld.
 
 
 
@@ -117,7 +117,6 @@ De volgende punten staan nog op onze verlanglijst om te implementeren; suggestie
 ☐ Unittests
 ☐ Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv. een eenmalige uitbetaling toevoegen)
 ☐ Kilometervergoeding aanpassen, rekening houdend met de onbelaste grondslag
-☐ Bijtelling van leaseauto toevoegen
 ☐ Aftrekposten toevoegen
 ☐ Berekeningen voor werknemersverzekeringen toevoegen?
 ☐ Backups versleutelen
