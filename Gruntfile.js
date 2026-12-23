@@ -25,7 +25,9 @@ module.exports = function(grunt) {
 
     uglify: {
         options: {
-            preserveComments: 'some'
+            output: {
+                comments: 'some'
+            }
         },
     },
 
@@ -157,13 +159,6 @@ module.exports = function(grunt) {
                 { src: 'dist/vrij-loon.single.html', dest: 'dist/vrij-loon.single.html'}
             ]
         },
-    },
-
-    release: {
-        options: {
-            npm: false,
-            tagName: 'v<%= version %>'
-        }
     }
 
   });
@@ -177,7 +172,6 @@ module.exports = function(grunt) {
   grunt.loadNpmTasks('grunt-contrib-compress');
   grunt.loadNpmTasks('grunt-contrib-htmlmin');
   grunt.loadNpmTasks('grunt-replace');
-  grunt.loadNpmTasks('grunt-release');
 
   grunt.registerMultiTask('embedZippedPrepare', '', function() {
     var options = this.options(),
@@ -325,11 +319,27 @@ module.exports = function(grunt) {
 
   // Convert Help page to README.md
   grunt.registerTask('readme', function() {
-    var toMarkdown = require('to-markdown'),
+    var TurndownService = require('turndown'),
         file = grunt.file.read('src/vrij-loon.html', {encoding: 'utf-8'}),
         re = /help<\/h1>([\s\S]+?<\/p>\s*<\/div>)\s*<\/p>\s*<\/div>/mi,
         matches = re.exec(file),
-        mdReadme = toMarkdown(matches[1], { gfm: true });
+        turndown = new TurndownService({ headingStyle: 'atx' }),
+        mdReadme;
+
+    // The help text already contains Markdown, don't escape it
+    turndown.escape = function(text) { return text; };
+    // The table of contents links to these
+    turndown.addRule('anchors', {
+        filter: function(node) { return node.nodeName == 'A' && node.getAttribute('name'); },
+        replacement: function(content, node) { return node.outerHTML + '\n\n'; }
+    });
+    turndown.addRule('keepTags', {
+        filter: ['small', 'div'],
+        replacement: function(content, node) {
+            return node.cloneNode(false).outerHTML.replace('</', content + '</');
+        }
+    });
+    mdReadme = turndown.turndown(matches[1]);
 
     header = '# Vrij Loon\n\n';
     grunt.file.write('README.md', header + mdReadme.replace(/<\/?div>/gi, ''));

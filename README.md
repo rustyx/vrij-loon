@@ -41,7 +41,7 @@ Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijz
 ### Voor softwareontwikkelaars: how maak ik een release van een nieuwe versie?
 
 1. Pas het versienummer in `package.json` aan.
-2. `bower install`
+2. `npm ci`, `bower update`
 3. `grunt build`
 4. `git commit`, `git push`
 5. (eventueel) Upload de `dist` folder naar je web server.
