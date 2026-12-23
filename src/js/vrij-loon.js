@@ -117,6 +117,14 @@
         return b && Math.abs(a - b) < 0.06 ? b : a;
     }
 
+    // Oudere versies sloegen deze velden, die alleen voor de weergave zijn, ook op in de database
+    function verwijderWeergaveVelden(loonuitdraai) {
+        delete loonuitdraai.vandaag;
+        delete loonuitdraai.ibDitJaar;
+        delete loonuitdraai.cumulatief;
+        delete loonuitdraai.rows;
+    }
+
     $.fn.vrijLoon = function( options ) {
         var cmd, cmdFn;
         var args = $.makeArray( arguments );
@@ -143,6 +151,7 @@
                 db[dbname] = TAFFY();
                 db[dbname].store('vrij-loon.'+dbname);
             }
+            db.loonuitdraai().each(verwijderWeergaveVelden);
 
             beschikbareJaren = [];
             for(var key in $.fn.vrijLoon.tarieven) {
@@ -494,7 +503,7 @@
             API.container.find('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
                 var tabId = $(e.target).attr('aria-controls'),
                     body = API.container.find('#' + tabId),
-                    data = body.parents('.page').data('loonuitdraai');
+                    data = $.extend({}, body.parents('.page').data('loonuitdraai')); // kopie, anders komen onderstaande velden in de database
 
                 var now = new Date();
                 data['vandaag'] = zpad(now.getDate()) + '-' + zpad(now.getMonth() + 1) + '-' + now.getFullYear();
@@ -693,17 +702,34 @@
         unpackDatabase: function(dbs) {
             dbs = JSON.parse(dbs);
 
-            if(dbs.werkgever && dbs.werknemer && dbs.inkomstenverhouding && dbs.loonuitdraai) {
-                for(var dbname in db) {
-                    db[dbname]().remove();
-                    window.localStorage.setItem('taffy_vrij-loon.'+dbname, '');
+            var dbname, huidig = {}, nieuw = {};
+            for(dbname in db) {
+                if(!Array.isArray(dbs[dbname])) return false;
 
-                    db[dbname] = TAFFY(dbs[dbname]);
-                    db[dbname].store('vrij-loon.' + dbname);
-                }
-                return true;
-            }else{
-                return false;
+                huidig[dbname] = window.localStorage.getItem('taffy_vrij-loon.'+dbname);
+            }
+            dbs.loonuitdraai.forEach(verwijderWeergaveVelden);
+            for(dbname in db) nieuw[dbname] = JSON.stringify(dbs[dbname]);
+
+            try {
+                this.schrijfOpslag(nieuw);
+            } catch (e) {
+                this.schrijfOpslag(huidig);
+                throw new Error('De backup past niet in de opslag van de browser, de huidige gegevens zijn niet gewijzigd. (' + e.message + ')');
+            }
+
+            for(dbname in db) {
+                db[dbname] = TAFFY();
+                db[dbname].store('vrij-loon.' + dbname);
+            }
+            return true;
+        },
+        schrijfOpslag: function(teksten) {
+            var dbname;
+            // Maak eerst ruimte, oud en nieuw samen passen mogelijk niet
+            for(dbname in db) window.localStorage.removeItem('taffy_vrij-loon.'+dbname);
+            for(dbname in db) {
+                if(teksten[dbname] !== null) window.localStorage.setItem('taffy_vrij-loon.'+dbname, teksten[dbname]);
             }
         },
         backup: function() {
@@ -756,6 +782,8 @@
 
                                 API.initDashboard();
                             }
+                        }).catch(function(e) {
+                            API.notification('Backup restore mislukt!', e.message, 'danger', API.container.find('.main'));
                         });
                     }
                 });
