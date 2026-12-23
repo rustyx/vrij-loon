@@ -5,6 +5,9 @@ node_modules
 # logs
 npm-debug.log
 
+# settings of one website, see config.example.json
+config.json
+
 # Nuxt build
 .nuxt
 .tmp

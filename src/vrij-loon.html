@@ -78,6 +78,7 @@
                         </ul>
                     </li>
                     <li><a href="#" data-vrijloon-action="pagina" data-vrijloon-parameter="help"><i class="glyphicon glyphicon-question-sign"></i> Help</a></li>
+                    <li class="hidden" data-config="privacyUrl"><a target="_blank" rel="noopener">Privacy</a></li>
                 </ul>
             </div>
         </div>
@@ -170,6 +171,11 @@
                                 <li>`git commit`, `git push`</li>
                                 <li>Upload (eventueel) de map `dist` naar uw webserver.</li>
                             </ol>
+                            <p>
+                                Instellingen voor uw eigen website zet u in een bestand `config.json` naast `vrij-loon.html`; zie `config.example.json`.
+                                Dit bestand is niet verplicht, staat niet in git en is voor iedereen leesbaar: zet er geen geheimen in.
+                                Met `privacyUrl` verschijnt in het menu een link naar uw privacyverklaring.
+                            </p>
                             <p>
                                 Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`.
                                 Tekst die alleen in de README moet staan, krijgt daar `class="hidden"`. Met `grunt readme` werkt u alleen de README bij.

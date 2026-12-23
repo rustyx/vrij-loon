@@ -392,6 +392,8 @@
                 if(prevent) return false;
             });
 
+            this.loadConfig();
+
             // Add event listener for restore input file
             API.container.find('input#restore').on('change', function(event) {
                 API.restoreBestand(event.target.files[0]);
@@ -699,6 +701,31 @@
             }
             notification.show('fast');
             return notification;
+        },
+        // Settings of the website that hosts the app; without a config.json the app works without those extras
+        loadConfig: function() {
+            if(!/^https?:$/.test(window.location.protocol)) return;
+
+            $.ajax({ url: 'config.json', dataType: 'json', cache: false }).done(function(config) {
+                try {
+                    API.applyConfig(config);
+                } catch (e) {
+                    API.notification('Fout in config.json', e.message, 'warning', API.container.find('.main'));
+                }
+            }).fail(function(xhr, status, error) {
+                if(xhr.status == 404) return;
+                API.notification('config.json laden mislukt', String(error || status), 'warning', API.container.find('.main'));
+            });
+        },
+        applyConfig: function(config) {
+            if(!$.isPlainObject(config)) throw new Error('Het bestand bevat geen object');
+
+            if(config.privacyUrl !== undefined) {
+                var url = typeof config.privacyUrl == 'string' && config.privacyUrl ? new URL(config.privacyUrl, window.location.href) : null;
+                if(!url || !/^https?:$/.test(url.protocol)) throw new Error('privacyUrl is geen geldig webadres');
+
+                API.container.find('[data-config="privacyUrl"]').removeClass('hidden').find('a').attr('href', url.href);
+            }
         },
         packDatabase: function() {
             var dbs = {};

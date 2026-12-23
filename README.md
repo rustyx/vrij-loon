@@ -46,6 +46,8 @@ Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijz
 4. `git commit`, `git push`
 5. Upload (eventueel) de map `dist` naar uw webserver.
 
+Instellingen voor uw eigen website zet u in een bestand `config.json` naast `vrij-loon.html`; zie `config.example.json`. Dit bestand is niet verplicht, staat niet in git en is voor iedereen leesbaar: zet er geen geheimen in. Met `privacyUrl` verschijnt in het menu een link naar uw privacyverklaring.
+
 Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`. Tekst die alleen in de README moet staan, krijgt daar `class="hidden"`. Met `grunt readme` werkt u alleen de README bij.
 
 <a name="database"></a>
