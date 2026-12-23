@@ -301,6 +301,25 @@ module.exports = function(grunt) {
     }
   });
 
+  // Put the tab icon into the page, so that dist needs no file for it
+  grunt.registerTask('embedIcon', function() {
+    var page = 'dist/vrij-loon.html',
+        count = 0,
+        html = grunt.file.read(page).replace(/href="(images\/favicon\.svg)"/g, function(match, file) {
+            var svg = grunt.file.read('src/' + file)
+                .replace(/<!--[\s\S]*?-->/g, '')
+                .replace(/>\s+</g, '><')
+                .trim()
+                .replace(/"/g, "'")
+                .replace(/[%#<>]/g, encodeURIComponent);
+            count++;
+            return 'href="data:image/svg+xml,' + svg + '"';
+        });
+
+    if(count != 1) grunt.fail.warn('Expected one tab icon in ' + page + ', found ' + count);
+    grunt.file.write(page, html);
+  });
+
   // Link the scripts and stylesheets with a hash of their content, so that no cache serves an old one with a new page
   grunt.registerTask('hashLinks', function() {
     var crypto = require('crypto'),
@@ -324,6 +343,7 @@ module.exports = function(grunt) {
                                  'cssmin',
                                  'uglify',
                                  'usemin',
+                                 'embedIcon',
                                  'embedFonts',
                                  'replace:version',
                                  'replace:build',
