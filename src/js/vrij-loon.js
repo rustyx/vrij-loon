@@ -239,14 +239,15 @@
             loonbelasting = roundSmallDifference(loonbelasting, voorgaandeLoonstaat && voorgaandeLoonstaat.loonbelasting);
 
             // Bereken de Zvw-premie, rekening houdend met het maximale bijdrage-inkomen
-            // kolom16
-            var premieZvw = null, loonVoorZvw = null;
+            // De ingehouden bijdrage (kolom16) gaat van het loon af, de werkgeversheffing komt voor rekening van de werkgever
+            var premieZvw = null, werkgeversheffingZvw = 0, loonVoorZvw = null;
             if(this.codes.codeZvw[inkomstenverhouding.codeZvw].match(/wel/i)) {
                 premieZvw = 0;
                 loonVoorZvw = basisLoonWV;
-                if(inkomstenverhouding.codeZvw == 'K' || inkomstenverhouding.codeZvw == 'M') {
-                    var tariefZvw = this.premieZvw[inkomstenverhouding.codeZvw == 'K' ? 'werkgeversHeffing' : 'eigenBijdrage'];
-                    premieZvw = floorCents(API.tariefBerekening(loonVoorZvw, tariefZvw));
+                if(inkomstenverhouding.codeZvw == 'K') {
+                    werkgeversheffingZvw = floorCents(API.tariefBerekening(loonVoorZvw, this.premieZvw.werkgeversHeffing));
+                }else if(inkomstenverhouding.codeZvw == 'M') {
+                    premieZvw = floorCents(API.tariefBerekening(loonVoorZvw, this.premieZvw.eigenBijdrage));
                 }
             }
 
@@ -341,6 +342,7 @@
                 kolom17: kolom17,
                 kolom18: arbeidsKorting,
                 kolom19: 0,
+                werkgeversheffingZvw: werkgeversheffingZvw,
                 salaris: salaris,
                 bonus: bonus,
                 loonheffingsKorting: loonheffingsKorting,
@@ -615,7 +617,7 @@
 
             this.loonuitdraaiChart = new Chart($('#chart-aangifte canvas')[0].getContext('2d'), {
                 type: 'bar',
-                data: this.createLoonuitdraaiDataset(['kolom15', 'kolom16']),
+                data: this.createLoonuitdraaiDataset(['kolom15', 'kolom16', 'werkgeversheffingZvw']),
                 options: {
                     responsive: true,
                     legend: {
@@ -665,7 +667,8 @@
                     key = [ key ];
                 }
 
-                for(var i = 0; i < key.length; i++) loonuitdraaiData.datasets[index].data[periodeIndex]+= row[ key[i] ];
+                // Eerder opgeslagen loonstaten hebben niet alle velden
+                for(var i = 0; i < key.length; i++) loonuitdraaiData.datasets[index].data[periodeIndex]+= row[ key[i] ] || 0;
             });
 
             return loonuitdraaiData;
