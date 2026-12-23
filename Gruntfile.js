@@ -333,7 +333,8 @@ module.exports = function(grunt) {
                                  'embedZippedPrepare',
                                  'compress',
                                  'embedZipped',
-                                 'htmlmin:distSingleJS']);
+                                 'htmlmin:distSingleJS',
+                                 'readme']);
 
   // Convert Help page to README.md
   grunt.registerTask('readme', function() {
@@ -341,7 +342,8 @@ module.exports = function(grunt) {
         file = grunt.file.read('src/vrij-loon.html', {encoding: 'utf-8'}),
         re = /help<\/h1>([\s\S]+?<\/p>\s*<\/div>)\s*<\/p>\s*<\/div>/mi,
         matches = re.exec(file),
-        turndown = new TurndownService({ headingStyle: 'atx' }),
+        turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-' }),
+        help = matches[1].replace(/<i class="glyphicon[^>]*><\/i>\s*/g, ''),
         mdReadme;
 
     // The help text already contains Markdown, don't escape it
@@ -352,15 +354,19 @@ module.exports = function(grunt) {
         replacement: function(content, node) { return node.outerHTML + '\n\n'; }
     });
     turndown.addRule('keepTags', {
-        filter: ['small', 'div'],
+        filter: 'small',
         replacement: function(content, node) {
             return node.cloneNode(false).outerHTML.replace('</', content + '</');
         }
     });
-    mdReadme = turndown.turndown(matches[1]);
+    mdReadme = turndown.turndown(help)
+        .replace(/^(-|\d+\.) +/gm, '$1 ')
+        .replace(/^\u2610 /gm, '- [ ] ')
+        .replace(/(?: *\n){2,}/g, '\n\n');
 
-    header = '# Vrij Loon\n\n';
-    grunt.file.write('README.md', header + mdReadme.replace(/<\/?div>/gi, ''));
+    grunt.file.write('README.md',
+        '<!-- Generated from the Help page in src/vrij-loon.html by `grunt readme`; do not edit -->\n\n' +
+        '# Vrij Loon\n\n' + mdReadme + '\n');
   });
 
 };

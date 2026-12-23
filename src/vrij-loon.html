@@ -119,6 +119,7 @@
                         <ul>
                             <li><a href="#wat">Wat is Vrij Loon?</a></li>
                             <li><a href="#hoe">Hoe werkt dit, wat moet ik doen?</a></li>
+                            <li class="hidden"><a href="#release">Voor softwareontwikkelaars: hoe maak ik een release van een nieuwe versie?</a></li>
                             <li><a href="#database">Waar worden mijn gegevens opgeslagen?</a></li>
                             <li><a href="#veilig">Hoe veilig zijn de opgeslagen gegevens?</a></li>
                             <li><a href="#backup">Hoe maak ik een backup?</a></li>
@@ -154,7 +155,23 @@
                                - Stap 3: Voeg een inkomstenverhouding toe <small><i>Dit is meestal gelijk aan een arbeidsovereenkomst</i></small><br/>
                                - Stap 4: Maak een loonuitdraai!<br/>
                                <br/>
-                               Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijzen wij u naar het <a href="https://www.belastingdienst.nl/bibliotheek/handboeken/html/boeken/HL/stappenplan.html" target="_blank">Handboek Loonheffingen</a> van de Belastingdienst.
+                               Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijzen wij u naar het <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/" target="_blank">Handboek Loonheffingen</a> van de Belastingdienst.
+                            </p>
+                        </div>
+
+                        <div class="hidden">
+                            <a name="release"></a>
+                            <h3>Voor softwareontwikkelaars: hoe maak ik een release van een nieuwe versie?</h3>
+                            <ol>
+                                <li>Pas het versienummer in `package.json` en `package-lock.json` aan: `0.&lt;belastingjaar>.&lt;volgnummer>`, bijvoorbeeld `0.2027.1`.</li>
+                                <li>`npm ci`, `bower update`</li>
+                                <li>`grunt build`</li>
+                                <li>`git commit`, `git push`</li>
+                                <li>Upload (eventueel) de map `dist` naar uw webserver.</li>
+                            </ol>
+                            <p>
+                                Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`.
+                                Tekst die alleen in de README moet staan, krijgt daar `class="hidden"`. Met `grunt readme` werkt u alleen de README bij.
                             </p>
                         </div>
 
