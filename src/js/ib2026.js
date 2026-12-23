@@ -2,7 +2,7 @@
     var tarief;
 
     // Tarieven, bedragen en percentages loonheffingen vanaf 1 januari 2026
-    // https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2026-lh2091b61fd.pdf
+    // https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2026-lh2091b64fd.pdf
 
     $.fn.vrijLoon.tarieven['2026'] = tarief = $.extend( {}, $.fn.vrijLoon.basisTarief, {
         kalenderJaar: 2026,
@@ -91,7 +91,7 @@
             }
         },
         // https://www.belastingdienst.nl/wps/wcm/connect/nl/auto-en-vervoer/content/reizen-werk-privegebruik-eigen-vervoer-reiskostenaftrek
-        onbelasteKmVergoeding: 0.23,
+        onbelasteKmVergoeding: 0.25,
         // https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/overzicht_tarieven_en_schijven/
         box1: {
             niet: [
