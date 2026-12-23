@@ -441,7 +441,7 @@
                         var inkomstenverhouding = db.inkomstenverhouding({nummer:loonstaatVoor[0]},{werkgever:loonstaatVoor[1]},{werknemer:loonstaatVoor[2]}).first();
 
                         var voorgaande = db.loonuitdraai(function() {
-                            return this.inkomstenverhouding.id == inkomstenverhouding.id && this.jaar == row.jaar && this.periode < row.maand;
+                            return this.inkomstenverhoudingIndex == inkomstenverhoudingIndex && this.jaar == row.jaar && this.periode < row.maand;
                         }).get();
 
                         var loonstaat = jaarTarieven.maakLoonstaat(row.maand, inkomstenverhouding, werkgever, werknemer, voorgaande, row.bonus);
