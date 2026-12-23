@@ -114,16 +114,16 @@ Zie voor meer informatie het Handboek Loonheffingen, [stap 11.2.1](https://www.b
 
 De volgende punten staan nog op onze verlanglijst om te implementeren; suggesties en/of hulp hierbij zijn welkom!
 
-☐ Unittests
-☐ Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv. een eenmalige uitbetaling toevoegen)
-☐ Kilometervergoeding aanpassen, rekening houdend met de onbelaste grondslag
-☐ Aftrekposten toevoegen
-☐ Berekeningen voor werknemersverzekeringen toevoegen?
-☐ Backups versleutelen
-☐ Database versleutelen
-☐ Mogelijkheid toevoegen om de (versleutelde) database op te slaan in een remote object store
-☐ Automatische versiecontrole toevoegen
-☐ Automatisch aangifte doen via Digipoort, zie o.a. stap 11.2.1 in het Handboek Loonheffingen
+- [ ] Unittests
+- [ ] Mogelijkheid toevoegen om bedragen op een loonuitdraai aan te passen (bv. een eenmalige uitbetaling toevoegen)
+- [ ] Kilometervergoeding aanpassen, rekening houdend met de onbelaste grondslag
+- [ ] Aftrekposten toevoegen
+- [ ] Berekeningen voor werknemersverzekeringen toevoegen?
+- [ ] Backups versleutelen
+- [ ] Database versleutelen
+- [ ] Mogelijkheid toevoegen om de (versleutelde) database op te slaan in een remote object store
+- [ ] Automatische versiecontrole toevoegen
+- [ ] Automatisch aangifte doen via Digipoort, zie o.a. stap 11.2.1 in het Handboek Loonheffingen
 
 
 
