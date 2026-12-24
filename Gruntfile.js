@@ -193,7 +193,9 @@ module.exports = function(grunt) {
                 options: {
                     archive: staging + '/' + fileBase + '.zip',
                 },
-                files: [ { expand: true, cwd: '.tmp/zip/', src: [], dest: '/' } ],
+                // The dates inside the zip are irrelevant: the page only reads the contents. A fixed one makes
+                // the same sources always give the same zip
+                files: [ { expand: true, cwd: '.tmp/zip/', src: [], dest: '/', date: new Date(0) } ],
             };
 
 
