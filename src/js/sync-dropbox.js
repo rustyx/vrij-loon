@@ -4,7 +4,8 @@
 // leave the page, so that an expired sign-in can be renewed along with a change). And the same functions:
 //   available()                          whether it can be used at this address
 //   prepare()                            called when the user will probably sign in soon
-//   signIn(account)                      resolves to { token, expiresIn, account }; Dropbox leaves the page instead
+//   signIn(account)                      resolves to { token, expiresIn, account, refreshToken }, unless it leaves the page
+//   refresh(refreshToken)                the same, without the user. Only for a service that gives a refreshToken
 //   completeSignIn()                     the same after a return to the page, or null if the user did not just sign in
 //   download(token, path, rev)           { text, rev }, or null if there is no such file. Without a path the current backup;
 //                                        rev is then the version this browser knows, if any
@@ -20,7 +21,6 @@
 
     var sync = window.VrijLoonSync,
         failure = sync.failure,
-        SIGN_IN = 'vrij-loon.dropbox.sign-in',
         BACKUP_PATH = '/' + sync.BACKUP_NAME,
         HISTORY_PATH = '/' + sync.HISTORY_FOLDER + '/';
 
@@ -77,34 +77,7 @@
     // config: appKey of the app at Dropbox, and redirectUri, the address of the page that is registered there
     sync.services.dropbox = function(config) {
         if(!config || !/^[a-z0-9]+$/.test(config.appKey)) throw new Error('dropbox.appKey is geen app key van Dropbox');
-        if(!/^(https:\/\/[^\/]+|http:\/\/localhost(:\d+)?)\/([^?#]*\/)?$/.test(config.redirectUri)) {
-            throw new Error('dropbox.redirectUri is geen https-adres dat eindigt op een /');
-        }
-
-        function signInUrl(attempt, challenge) {
-            return 'https://www.dropbox.com/oauth2/authorize?' + new URLSearchParams({
-                client_id: config.appKey,
-                response_type: 'code',
-                redirect_uri: config.redirectUri,
-                code_challenge: challenge,
-                code_challenge_method: 'S256',
-                token_access_type: 'online',
-                scope: 'files.metadata.read files.content.read files.content.write',
-                state: attempt.state
-            });
-        }
-
-        function exchangeCode(code, verifier) {
-            return request('https://api.dropboxapi.com/oauth2/token', {
-                method: 'POST',
-                body: new URLSearchParams({ grant_type: 'authorization_code', code: code, code_verifier: verifier, client_id: config.appKey, redirect_uri: config.redirectUri })
-            }).then(function(response) {
-                return response.ok ? response.json() : throwFailure(response);
-            }).then(function(answer) {
-                if(!answer.access_token || !(answer.expires_in > 0)) throw failure('service', 'Dropbox gaf een onverwacht antwoord op de aanmelding');
-                return { token: answer.access_token, expiresIn: answer.expires_in };
-            });
-        }
+        var redirect = sync.redirect('dropbox', config);
 
         return {
             name: 'Dropbox',
@@ -112,33 +85,26 @@
             staysOnPage: false,
             versionsKept: 30 * 24 * 60 * 60 * 1000, // on the smaller plans
 
-            // Dropbox returns only to that address, and another address has data of its own
-            available: function() {
-                return window.location.href.indexOf(config.redirectUri) === 0;
-            },
+            available: redirect.available,
             prepare: function() {},
             signIn: function() {
-                var attempt = { verifier: sync.randomText(48), state: sync.randomText(16) };
-                return sync.sha256(attempt.verifier).then(function(challenge) {
-                    window.sessionStorage.setItem(SIGN_IN, JSON.stringify(attempt));
-                    window.location.assign(signInUrl(attempt, challenge));
-                    return new Promise(function() {});
+                return redirect.begin('https://www.dropbox.com/oauth2/authorize', {
+                    client_id: config.appKey,
+                    token_access_type: 'online',
+                    scope: 'files.metadata.read files.content.read files.content.write'
                 });
             },
             completeSignIn: function() {
-                var answer = new URLSearchParams(window.location.search), attempt;
-                if(!answer.has('state') || !(answer.has('code') || answer.has('error'))) return Promise.resolve(null);
-
-                window.history.replaceState(null, '', window.location.pathname);
-                attempt = JSON.parse(window.sessionStorage.getItem(SIGN_IN));
-                window.sessionStorage.removeItem(SIGN_IN);
-
-                return Promise.resolve().then(function() {
-                    if(!attempt || attempt.state !== answer.get('state')) throw failure('service', 'De aanmelding is niet in dit tabblad begonnen. Probeer het opnieuw.');
-                    if(answer.get('error') == 'access_denied') throw failure('service', 'U hebt geen toestemming gegeven.');
-                    if(!answer.has('code')) throw failure('service', answer.get('error_description') || answer.get('error'));
-
-                    return exchangeCode(answer.get('code'), attempt.verifier);
+                return redirect.complete().then(function(grant) {
+                    return grant && request('https://api.dropboxapi.com/oauth2/token', {
+                        method: 'POST',
+                        body: new URLSearchParams(Object.assign(grant, { client_id: config.appKey }))
+                    }).then(function(response) {
+                        return response.ok ? response.json() : throwFailure(response);
+                    }).then(function(answer) {
+                        if(!answer.access_token || !(answer.expires_in > 0)) throw failure('service', 'Dropbox gaf een onverwacht antwoord op de aanmelding');
+                        return { token: answer.access_token, expiresIn: answer.expires_in };
+                    });
                 });
             },
             download: function(token, path) {

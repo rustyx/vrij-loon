@@ -2,6 +2,7 @@ const test = require('node:test'), assert = require('node:assert');
 
 globalThis.window = globalThis;
 require('../src/js/sync-file.js');
+require('../src/js/sync-redirect.js');
 require('../src/js/sync-dropbox.js');
 const URI = 'https://a.example/x/', dropbox = globalThis.VrijLoonSync.services.dropbox({ appKey: 'key', redirectUri: URI });
 const NOW = '2026-12-23T12:00:00.000Z';
@@ -48,7 +49,7 @@ test('the sign-in follows PKCE and asks for no lasting access', async () => {
 
 test('a sign-in that was refused, incomplete or not begun here gives no access', async () => {
     respond(200, { access_token: 'abc' });
-    for (const answer of [{ error: 'access_denied' }, { error: 'server_error' }, { code: 'c', state: 'other' }, { code: 'c' }]) {
+    for (const answer of [{ error: 'access_denied' }, { error: 'server_error' }, { code: 'c', state: 'dropbox.other' }, { code: 'c' }]) {
         await signIn(answer);
         await assert.rejects(dropbox.completeSignIn(), kind('service'));
     }

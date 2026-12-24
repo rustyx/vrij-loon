@@ -40,7 +40,7 @@
         return withKeys('readwrite', function(keys) { return keys.put(key, keyName(id)); }).then(function() { return key; });
     }
 
-    // The state of the connection to a service: { account, token, expiresAt, rev, fingerprint, savedAt }, or null when not connected.
+    // The state of the connection to a service: { account, token, expiresAt, refreshToken, rev, fingerprint, savedAt }, or null when not connected.
     // Read anew each time, since another tab may have changed it
     function stateName(id) {
         return 'vrij-loon.' + id;
@@ -480,6 +480,12 @@
             var state = connection(), data = app.snapshot();
             if(!state) return Promise.resolve(show());
 
+            if(!isSignedIn(state) && state.refreshToken && !options.refreshed) {
+                return service.refresh(state.refreshToken).then(function(access) {
+                    if(connection()) connect(access);
+                    return step($.extend({}, options, { refreshed: true }));
+                });
+            }
             return fingerprintOf(data.json).then(function(fingerprint) {
                 var changed = fingerprint !== state.fingerprint;
 
@@ -508,8 +514,8 @@
                 if(e.kind == 'conflict') return showChoiceNeeded();
                 if(e.kind == 'permission') return showPermissionNeeded();
                 if(e.kind == 'signin') {
-                    updateState({ token: null });
-                    return showExpired(true);
+                    updateState({ token: null, refreshToken: null });
+                    return options.ask ? showExpired(true) : step({}); // which tells it only if there is something to save
                 }
                 showQuestion('De backup naar ' + service.name + ' is niet gelukt. ' + e.message + (e.kind == 'file' ?
                     '. Hernoem of verwijder het bestand ' + file.BACKUP_NAME + ' in ' + service.name + ' om opnieuw te beginnen.' : '.'), 'Probeer opnieuw');
@@ -544,6 +550,7 @@
             renewing = renewalFailed = false;
             storeState(id, $.extend(connection(), {
                 account: access.account,
+                refreshToken: access.refreshToken,
                 token: access.token,
                 expiresAt: Date.now() + (access.expiresIn - 60) * 1000 // so that it does not expire during an upload
             }));
@@ -613,7 +620,8 @@
 
         function whenSignedIn(options) {
             return function() {
-                if(isSignedIn(connection())) sync(options); else signIn();
+                var state = connection();
+                if(isSignedIn(state) || state && state.refreshToken) sync(options); else signIn();
             };
         }
 

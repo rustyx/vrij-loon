@@ -8,7 +8,7 @@
 - [Waar worden mijn gegevens opgeslagen?](#database)
 - [Hoe veilig zijn de opgeslagen gegevens?](#veilig)
 - [Hoe maak ik een backup?](#backup)
-- [Hoe werkt de backup naar Dropbox of Google Drive?](#online-backup)
+- [Hoe werkt de backup naar Dropbox, Google Drive of OneDrive?](#online-backup)
 - [Wat is mijn loonheffingennummer?](#loonnummer)
 - [Wat is een inkomstenverhouding?](#inkverh)
 - [Hoe doe ik aangifte bij de Belastingdienst?](#aangifte)
@@ -53,13 +53,15 @@ Met `dropbox` kunnen gebruikers een versleutelde backup in hun eigen Dropbox bew
 
 Met `google` kan dat ook in Google Drive. Zet daarvoor in een project in de Google Cloud Console de Google Drive API aan, voeg bij 'Data access' de scope `.../auth/drive.file` toe en maak een OAuth-client van het type 'Web application' met het adres van uw website, zonder map en zonder `/` aan het eind, als 'Authorized JavaScript origin'. Zet de client-ID in `clientId`. Het client secret is niet nodig. Publiceer de app bij 'Audience', anders kunnen alleen de testgebruikers die u daar opgeeft zich aanmelden.
 
+Met `onedrive` kan het in OneDrive, voor persoonlijke Microsoft-accounts. Registreer daarvoor in het Microsoft Entra admin center een app voor 'Personal accounts only', met het https-adres van de map met `vrij-loon.html`, met een `/` aan het eind, als redirect URI van het type 'Single-page application', en geef die de gedelegeerde rechten `Files.ReadWrite.AppFolder` en `offline_access`. Zet de application ID in `clientId` en precies datzelfde adres in `redirectUri`. Een client secret is niet nodig.
+
 Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`. Tekst die alleen in de README moet staan, krijgt daar `class="hidden"`. Met `grunt readme` werkt u alleen de README bij.
 
 <a name="database"></a>
 
 ### Waar worden mijn gegevens opgeslagen?
 
-Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer. Alleen als u zelf een [backup naar Dropbox of Google Drive](#online-backup) instelt, gaat er een versleutelde kopie naar uw eigen Dropbox of Google Drive.
+Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer. Alleen als u zelf een [backup naar Dropbox, Google Drive of OneDrive](#online-backup) instelt, gaat er een versleutelde kopie naar uw eigen account daar.
 
 <a name="veilig"></a>
 
@@ -83,15 +85,15 @@ Het wordt ten zeerste aangeraden om aan het eind van elke sessie een backup te m
 
 <a name="online-backup"></a>
 
-### Hoe werkt de backup naar Dropbox of Google Drive?
+### Hoe werkt de backup naar Dropbox, Google Drive of OneDrive?
 
-Niet elke website met Vrij Loon biedt dit aan. Zo ja, dan staat in het menu 'Backup' ook 'Verbind met Dropbox', 'Verbind met Google Drive' of beide. U kunt ze ook allebei gebruiken; dan gaat elke wijziging naar allebei. Vrij Loon bewaart dan na elke wijziging een backup: bij Dropbox in een eigen map onder 'Apps', bij Google Drive in de map 'Vrij Loon'. Bij uw andere bestanden kan Vrij Loon niet.
+Niet elke website met Vrij Loon biedt dit aan. Zo ja, dan staat in het menu 'Backup' ook 'Verbind met Dropbox', 'Verbind met Google Drive' of 'Verbind met OneDrive'. U kunt er meer dan een tegelijk gebruiken; dan gaat elke wijziging naar allemaal. Vrij Loon bewaart dan na elke wijziging een backup: bij Dropbox en OneDrive in een eigen map onder 'Apps', bij Google Drive in de map 'Vrij Loon'. Bij uw andere bestanden kan Vrij Loon niet.
 
 De backup wordt in uw browser versleuteld met een wachtwoord dat u bij het verbinden kiest. Uw browser onthoudt de sleutel, niet het wachtwoord. U hebt het wachtwoord weer nodig op een andere computer, in een andere browser of nadat u de gegevens van uw browser hebt gewist.
 
-Van elke dag waarop u iets wijzigt, blijft een backup bewaard. Met 'Terugzetten uit Dropbox' of 'Terugzetten uit Google Drive' kiest u er een. U kunt ook elke tussentijdse backup kiezen: bij Dropbox die van de laatste 30 dagen, afhankelijk van uw abonnement, en bij Google Drive tot 200 per dag, zonder einddatum. Staan de gegevens in uw browser op dat moment nog niet in de backup, dan worden ze eerst bewaard. Verbindt u een tweede dienst, dan krijgt de backup daar hetzelfde wachtwoord, tenzij er al een backup met een ander wachtwoord staat. Daarna kunt u het per dienst wijzigen. Een eerdere backup houdt het wachtwoord waarmee die is gemaakt, ook als u het later wijzigt. Vrij Loon verwijdert geen backups; dat kunt u zelf doen in Dropbox of Google Drive.
+Van elke dag waarop u iets wijzigt, blijft een backup bewaard. Met 'Terugzetten uit …' kiest u er een. U kunt ook elke tussentijdse backup kiezen: bij Dropbox die van de laatste 30 dagen, afhankelijk van uw abonnement, bij Google Drive tot 200 per dag en bij OneDrive allemaal, zonder einddatum. Staan de gegevens in uw browser op dat moment nog niet in de backup, dan worden ze eerst bewaard. Verbindt u een tweede dienst, dan krijgt de backup daar hetzelfde wachtwoord, tenzij er al een backup met een ander wachtwoord staat. Daarna kunt u het per dienst wijzigen. Een eerdere backup houdt het wachtwoord waarmee die is gemaakt, ook als u het later wijzigt. Vrij Loon verwijdert geen backups; dat kunt u daar zelf doen.
 
-De aanmelding verloopt bij Dropbox na enkele uren en bij Google na een uur. U kunt dan gewoon doorwerken. Bij Google verschijnt bij de volgende wijziging even een venster, dat de aanmelding vernieuwt en meestal vanzelf weer sluit. Lukt dat niet, en altijd bij Dropbox, dan meldt een balk bovenaan dat de backup niet is bijgewerkt en laat die u opnieuw verbinden. Is de backup intussen vanaf een andere computer gewijzigd, dan kiest u zelf welke gegevens u houdt. Vrij Loon voegt ze niet samen.
+De aanmelding verloopt bij Dropbox na enkele uren, bij Google na een uur en bij OneDrive na een dag. U kunt dan gewoon doorwerken. Bij Google verschijnt bij de volgende wijziging even een venster, dat de aanmelding vernieuwt en meestal vanzelf weer sluit. Lukt dat niet, en altijd bij Dropbox en OneDrive, dan meldt een balk bovenaan dat de backup niet is bijgewerkt en laat die u opnieuw verbinden. Is de backup intussen vanaf een andere computer gewijzigd, dan kiest u zelf welke gegevens u houdt. Vrij Loon voegt ze niet samen.
 
 Trek de toegang van Vrij Loon in uw Google-account niet in zolang u de backups in Google Drive nog nodig hebt. Vrij Loon kan ze daarna mogelijk niet meer openen, ook niet als u opnieuw verbinding maakt.
 

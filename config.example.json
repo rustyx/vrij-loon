@@ -6,5 +6,9 @@
   },
   "google": {
     "clientId": "UW-CLIENT-ID.apps.googleusercontent.com"
+  },
+  "onedrive": {
+    "clientId": "UW-APPLICATION-ID",
+    "redirectUri": "https://www.example.com/vrij-loon/"
   }
 }
