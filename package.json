@@ -2,7 +2,7 @@
   "name": "vrij-loon",
   "author": "Pndtech BV <opensource@pndtech.nl>",
   "description": "Bereken en maak uw eigen loonstaten en loonstroken",
-  "version": "0.2.9",
+  "version": "0.2027.1",
   "scripts": {
     "test": "node --test \"test/*.test.js\""
   },

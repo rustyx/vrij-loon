@@ -50,7 +50,7 @@ Voor een volledige uitleg van de invoervelden bij de inkomstenverhouding verwijz
 
 ### Voor softwareontwikkelaars: hoe maak ik een release van een nieuwe versie?
 
-1. Pas het versienummer in `package.json` aan.
+1. Pas het versienummer in `package.json` en `package-lock.json` aan: `0.<belastingjaar>.<volgnummer>`, bijvoorbeeld `0.2027.1`.
 2. `npm ci`, `bower update`
 3. `npm test`, `grunt build`
 4. `git commit`, `git push`
