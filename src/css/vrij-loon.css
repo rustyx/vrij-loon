@@ -163,6 +163,28 @@ body {
     position: relative;
 }
 
+/* Changing pages, see wisselPagina in vrij-loon.js. The clip leaves the layout alone, and is there only during the change
+   since it would also cut off what sticks out of the page */
+@keyframes page-wipe {
+    from { clip-path: inset(0 0 0 0); opacity: 1; }
+    to { clip-path: inset(0 100% 100% 0); opacity: 0; }
+}
+@keyframes page-fade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+.page-sluit {
+    animation: page-wipe .2s ease-in-out forwards;
+}
+.page-opent {
+    animation: page-wipe .2s ease-in-out reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-sluit, .page-opent {
+        animation-name: page-fade;
+    }
+}
+
 #loonstaat hr.divider {
     margin-top: 10px;
     margin-bottom: 10px;

@@ -23,7 +23,7 @@
         return format_number(number)
     });
 
-    var API, beschikbareJaren, laatsteJaar, gekozenJaar, sync,
+    var API, beschikbareJaren, laatsteJaar, gekozenJaar, sync, volgendePagina,
         db = { werkgever: null, werknemer: null, inkomstenverhouding: null, loonuitdraai: null };
 
     var maanden = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
@@ -874,15 +874,33 @@
             });
         },
         pagina: function(paginaId) {
-            if(paginaId == 'dashboard') {
-                // Redraw dashboard
-                this.initDashboard();
-            }
-            if (paginaId != 'loonuitdraai') {
+            this.wisselPagina(paginaId, function() {
+                if(paginaId == 'dashboard') {
+                    // Redraw dashboard
+                    API.initDashboard();
+                }
                 document.title = 'Vrij Loon - ' + hoofdletter(paginaId);
-            }
-            API.container.find('.main .page').hide('fast')
-                .filter('[data-page="'+paginaId+'"]').show('fast');
+            });
+        },
+        // Laat de huidige pagina verdwijnen, toont dan de nieuwe en roept vernieuw aan om die te vullen.
+        // Wie iets anders kiest terwijl de pagina nog verdwijnt, krijgt alleen dat te zien
+        wisselPagina: function(paginaId, vernieuw) {
+            var paginas = API.container.find('.main .page'), bezig = !!volgendePagina;
+
+            volgendePagina = { id: paginaId, vernieuw: vernieuw };
+            if(bezig) return;
+
+            paginas.removeClass('page-opent').addClass('page-sluit');
+            setTimeout(function() {
+                var volgende = volgendePagina;
+                volgendePagina = null;
+
+                paginas.hide().removeClass('page-sluit')
+                    .filter('[data-page="'+volgende.id+'"]').show().addClass('page-opent')
+                    .off('animationend').one('animationend', function() { $(this).removeClass('page-opent'); });
+                // Als laatste, zodat er ook na een fout hierin een pagina staat
+                volgende.vernieuw();
+            }, 200); // de duur van page-sluit in vrij-loon.css
         },
         print: function() {
             window.print();
@@ -1055,14 +1073,14 @@
                             ul.append($('<li/>').append( $('<a/>').attr('href', '#').text(label).on('click', function() {
                                 var page = API.container.find('.page[data-page="loonuitdraai"]');
 
-                                // Hang de data aan de pagina
-                                page.data('loonuitdraai', row);
+                                // Wissel ook als de pagina al actief is, zo zien we dat er iets verandert
+                                API.wisselPagina('loonuitdraai', function() {
+                                    // Hang de data aan de pagina
+                                    page.data('loonuitdraai', row);
 
-                                // Vernieuw de informatie op de pagina
-                                page.find('.nav-tabs .active a').trigger('shown.bs.tab');
-
-                                // Toon de pagina ook als die al actief is, zo zien we dat er iets verandert
-                                API.pagina('loonuitdraai');
+                                    // Vernieuw de informatie op de pagina
+                                    page.find('.nav-tabs .active a').trigger('shown.bs.tab');
+                                });
 
                                 return false;
                             })));
