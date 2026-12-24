@@ -5,7 +5,9 @@
     "redirectUri": "https://www.example.com/vrij-loon/"
   },
   "google": {
-    "clientId": "UW-CLIENT-ID.apps.googleusercontent.com"
+    "clientId": "UW-CLIENT-ID.apps.googleusercontent.com",
+    "redirectUri": "https://www.example.com/vrij-loon/",
+    "tokenUrl": "google-token.php"
   },
   "onedrive": {
     "clientId": "UW-APPLICATION-ID",

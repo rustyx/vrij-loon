@@ -1,10 +1,9 @@
 const test = require('node:test'), assert = require('node:assert');
 
 globalThis.window = globalThis;
-require('../src/js/sync-file.js');
-require('../src/js/sync-google.js');
+for (const name of ['file', 'redirect', 'google']) require(`../src/js/sync-${name}.js`);
 const SCOPE = 'https://www.googleapis.com/auth/drive.file', ID = '1-a.apps.googleusercontent.com', NOW = '2026-12-23T12:00:00.000Z', FOLDER = 'application/vnd.google-apps.folder';
-const service = () => VrijLoonSync.services.google({ clientId: ID });
+const URI = 'https://a.example/x/', service = () => VrijLoonSync.services.google({ clientId: ID, redirectUri: URI, tokenUrl: 'google-token.php' });
 const kind = k => e => { assert.equal(e.kind, k, e.message); return true; };
 const error = (reason, message) => ({ error: { message, errors: [{ reason }] } });
 
@@ -41,14 +40,6 @@ function drive(files = []) {
         return json(file);
     };
     return d;
-}
-
-// Google's script, which answers each request for access with answer
-function google(answer) {
-    const seen = {};
-    globalThis.document = { createElement: () => ({ remove() {} }), head: { appendChild: script => { seen.src = script.src; script.onload(); } } };
-    globalThis.google = { accounts: { oauth2: { initTokenClient: config => { seen.config = config; return { requestAccessToken: () => answer.type ? config.error_callback(answer) : config.callback(answer) }; } } } };
-    return seen;
 }
 
 test('the first backup makes a folder that the user sees, and later ones replace the file', async () => {
@@ -138,36 +129,45 @@ test('failures at Google get the right kind', async () => {
     globalThis.fetch = () => Promise.reject(new TypeError('Failed to fetch')); await assert.rejects(list(), kind('network'));
 });
 
-test('the sign-in asks for the app\'s own files only, and remembers the account', async () => {
-    const access = { access_token: 't', expires_in: '3599', scope: 'openid ' + SCOPE }, seen = google(access), d = drive();
-    d.fail = url => url.pathname.endsWith('/about') && [200, { user: { emailAddress: 'a@example.com' } }];
-    assert.deepEqual(await service().signIn(), { token: 't', expiresIn: 3599, account: 'a@example.com' });
-    assert.deepEqual([seen.src, seen.config.client_id, seen.config.scope, seen.config.prompt], ['https://accounts.google.com/gsi/client', ID, SCOPE, 'select_account']);
-    await service().signIn('a@example.com');
-    assert.deepEqual([seen.config.prompt, seen.config.login_hint], ['', 'a@example.com']);
-    d.fail = url => url.pathname.endsWith('/about') && [500, {}];
-    assert.deepEqual(await service().signIn(), { token: 't', expiresIn: 3599 });
+// Signs in at Google, which returns with answer, after which the script answers with status and body
+async function signIn(answer, status, body) {
+    const kept = new Map(), seen = {}, s = service();
+    globalThis.sessionStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: k => kept.delete(k) };
+    globalThis.history = { replaceState: (a, b, path) => { globalThis.location = { pathname: path, search: '' }; } };
+    seen.url = new URL(await new Promise(resolve => { globalThis.location = { assign: resolve }; s.signIn(); }));
+    globalThis.location = { pathname: '/x/', search: '?' + new URLSearchParams({ state: seen.url.searchParams.get('state'), ...answer }) };
+    globalThis.fetch = async (address, options) => { seen.address = address; seen.body = Object.fromEntries(options.body); return new Response(JSON.stringify(body), { status }); };
+    seen.access = s.completeSignIn();
+    return seen;
+}
+
+test('the sign-in asks for the app\'s own files only, for lasting access, and leaves the secret to the script', async () => {
+    const { url, address, body, access } = await signIn({ code: 'c' }, 200, { access_token: 't', expires_in: 3599, refresh_token: '1//r', scope: 'openid ' + SCOPE }), p = url.searchParams;
+    assert.equal((await access).token, 't'); assert.equal((await access).refreshToken, '1//r');
+    assert.equal(url.origin + url.pathname, 'https://accounts.google.com/o/oauth2/v2/auth');
+    assert.deepEqual([p.get('client_id'), p.get('scope'), p.get('redirect_uri'), p.get('access_type'), p.get('prompt'), p.get('code_challenge_method')], [ID, SCOPE, URI, 'offline', 'consent select_account', 'S256']);
+    assert.match(p.get('state'), /^google\./);
+    const seen = await signIn({ code: 'c' }, 200, {}); await assert.rejects(seen.access, kind('service'));
+    assert.equal(seen.address, 'google-token.php');
+    assert.deepEqual([seen.body.grant_type, seen.body.code, seen.body.code_verifier.length > 42, seen.body.client_secret], ['authorization_code', 'c', true, undefined]);
+
+    globalThis.fetch = async (address, options) => { assert.deepEqual([address, Object.fromEntries(options.body)], ['google-token.php', { grant_type: 'refresh_token', refresh_token: '1//r' }]); return new Response('{"access_token":"u","expires_in":3599}'); };
+    assert.deepEqual(await service().refresh('1//r'), { token: 'u', expiresIn: 3599, refreshToken: undefined, scope: undefined });
 });
 
-test('a sign-in that was refused, closed or blocked gives no access', async () => {
-    for (const [answer, expected, message] of [[{ error: 'access_denied' }, 'service', /geen toestemming/], [{ access_token: 't', expires_in: 1, scope: 'openid' }, 'service', /geen toestemming/],
-        [{ scope: SCOPE }, 'service', /onverwacht/], [{ type: 'popup_closed' }, 'service', /gesloten/], [{ type: 'popup_failed_to_open' }, 'popup', /tegen/], [{ type: 'unknown' }, 'service', /onbekende/]]) {
-        google(answer);
-        await assert.rejects(service().signIn(), e => kind(expected)(e) && assert.match(e.message, message) === undefined);
+test('a sign-in without the access that is needed is none', async () => {
+    const good = { access_token: 't', expires_in: 1, refresh_token: 'r', scope: SCOPE };
+    for (const [answer, status, body, message] of [[{ error: 'access_denied' }, 200, good, /geen toestemming/], [{ code: 'c' }, 200, { ...good, scope: 'openid' }, /geen toestemming gegeven voor Google Drive/],
+        [{ code: 'c' }, 200, { ...good, refresh_token: undefined }, /geen blijvende toegang/], [{ code: 'c' }, 401, { error: 'invalid_client', error_description: 'The provided client secret is invalid.' }, /401.*client secret/]]) {
+        const { access } = await signIn(answer, status, body);
+        await assert.rejects(access, e => kind('service')(e) && assert.match(e.message, message) === undefined);
     }
 });
 
-test('a script that did not load is tried again', async () => {
-    google({ type: 'popup_closed' });
-    const s = service(), load = document.head.appendChild;
-    document.head.appendChild = script => queueMicrotask(() => script.onerror());
-    await assert.rejects(s.signIn(), kind('network'));
-    document.head.appendChild = load;
-    await assert.rejects(s.signIn(), /gesloten/);
-});
-
-test('wrong settings are refused', () => {
-    for (const config of [null, {}, { clientId: 'x' }, { clientId: 'x.apps.googleusercontent.com.evil.example' }]) {
-        assert.throws(() => VrijLoonSync.services.google(config), /^Error: google\.clientId/);
+test('wrong settings are refused, among which a script on another website', () => {
+    const good = { clientId: ID, redirectUri: URI, tokenUrl: 'google-token.php' };
+    for (const config of [null, {}, { ...good, clientId: 'x' }, { ...good, clientId: 'x.apps.googleusercontent.com.evil.example' }, { ...good, redirectUri: undefined }, { ...good, redirectUri: 'http://a.example/x/' },
+        { ...good, tokenUrl: undefined }, { ...good, tokenUrl: 'https://b.example/token' }, { ...good, tokenUrl: '//b.example/token' }]) {
+        assert.throws(() => VrijLoonSync.services.google(config), /^Error: google\./);
     }
 });

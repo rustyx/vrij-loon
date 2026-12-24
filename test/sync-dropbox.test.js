@@ -31,20 +31,34 @@ async function signIn(answer) {
     return { url, attempt, kept };
 }
 
-test('the sign-in follows PKCE and asks for no lasting access', async () => {
+test('the sign-in follows PKCE and gives access that can be refreshed without the user', async () => {
     const { url, attempt, kept } = await signIn({ code: 'code' }), p = url.searchParams;
     assert.match(attempt.verifier, /^[\w-]{43,128}$/);
     assert.equal(p.get('code_challenge'), require('node:crypto').createHash('sha256').update(attempt.verifier).digest('base64url'));
     assert.equal(url.origin + url.pathname, 'https://www.dropbox.com/oauth2/authorize');
-    assert.deepEqual([p.get('code_challenge_method'), p.get('token_access_type'), p.get('redirect_uri'), p.get('state')], ['S256', 'online', URI, attempt.state]);
+    assert.deepEqual([p.get('code_challenge_method'), p.get('token_access_type'), p.get('redirect_uri'), p.get('state')], ['S256', 'offline', URI, attempt.state]);
     assert.equal(p.get('scope'), 'files.metadata.read files.content.read files.content.write');
     assert.equal([...p.keys()].includes('client_secret'), false);
 
-    const seen = respond(200, { access_token: 'abc', expires_in: 14400 });
-    assert.deepEqual(await dropbox.completeSignIn(), { token: 'abc', expiresIn: 14400 });
+    const seen = respond(200, { access_token: 'abc', expires_in: 14400, refresh_token: 'r', scope: 's' });
+    assert.deepEqual(await dropbox.completeSignIn(), { token: 'abc', expiresIn: 14400, refreshToken: 'r', scope: 's' });
     assert.deepEqual(Object.fromEntries(seen.options.body), { grant_type: 'authorization_code', code: 'code', code_verifier: attempt.verifier, client_id: 'key', redirect_uri: URI });
     assert.deepEqual([kept.size, location.search], [0, '']);
     assert.equal(await dropbox.completeSignIn(), null);
+
+    // Dropbox gives no new refresh token
+    const again = respond(200, { access_token: 'def', expires_in: 14400 });
+    assert.deepEqual(await dropbox.refresh('r'), { token: 'def', expiresIn: 14400, refreshToken: undefined, scope: undefined });
+    assert.deepEqual(Object.fromEntries(again.options.body), { grant_type: 'refresh_token', refresh_token: 'r', client_id: 'key' });
+});
+
+test('only a refresh that is refused for good ends the sign-in', async () => {
+    for (const [status, body, expected] of [[400, { error: 'invalid_grant' }, 'signin'], [400, { error: 'invalid_request' }, 'service'], [401, { error: 'invalid_client' }, 'service'],
+        [503, { error: 'temporarily_unavailable' }, 'service'], [502, '<html>', 'service'], [200, '<html>', 'service'], [200, {}, 'service']]) {
+        respond(status, body);
+        await assert.rejects(dropbox.refresh('r'), kind(expected));
+    }
+    globalThis.fetch = () => Promise.reject(new TypeError('Failed to fetch')); await assert.rejects(dropbox.refresh('r'), kind('network'));
 });
 
 test('a sign-in that was refused, incomplete or not begun here gives no access', async () => {
@@ -53,6 +67,10 @@ test('a sign-in that was refused, incomplete or not begun here gives no access',
         await signIn(answer);
         await assert.rejects(dropbox.completeSignIn(), kind('service'));
     }
+    // Access that would end within hours
+    respond(200, { access_token: 'abc', expires_in: 14400 });
+    await signIn({ code: 'c' });
+    await assert.rejects(dropbox.completeSignIn(), /geen blijvende toegang/);
 });
 
 test('wrong settings are refused, and Dropbox is offered only at the registered address', () => {

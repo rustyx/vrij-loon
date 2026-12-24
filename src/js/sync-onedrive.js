@@ -114,22 +114,7 @@
         if(!config || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(config.clientId)) {
             throw new Error('onedrive.clientId is geen client-ID van Microsoft');
         }
-        var redirect = sync.redirect('onedrive', config), copies = [];
-
-        function requestAccess(grant) {
-            return request(SIGN_IN + 'token', {
-                method: 'POST',
-                body: new URLSearchParams(Object.assign({ client_id: config.clientId, scope: SCOPE }, grant))
-            }).then(function(response) {
-                return response.json().catch(function() { return {}; }).then(function(answer) {
-                    // The user has withdrawn the access, or the 24 hours are over that it can be refreshed
-                    if(answer.error == 'invalid_grant' || answer.error == 'interaction_required') throw failure('signin', 'De aanmelding bij Microsoft is verlopen');
-                    if(!response.ok) throw failure('service', 'Microsoft gaf een fout (' + response.status + '): ' + String(answer.error_description || answer.error || '').substr(0, 200));
-                    if(!answer.access_token || !(answer.expires_in > 0)) throw failure('service', 'Microsoft gaf een onverwacht antwoord op de aanmelding');
-                    return { token: answer.access_token, expiresIn: Number(answer.expires_in), refreshToken: answer.refresh_token };
-                });
-            });
-        }
+        var copies = [];
 
         // All earlier backups, newest first: { path, created }
         function allCopies(token) {
@@ -178,25 +163,25 @@
             });
         }
 
-        return {
+        return Object.assign(sync.redirect('onedrive', config, {
+            name: 'Microsoft',
+            signInUrl: SIGN_IN + 'authorize',
+            signInParams: {
+                client_id: config.clientId,
+                scope: SCOPE,
+                response_mode: 'query',
+                // Otherwise Microsoft takes the account that the browser is signed in to, which may not be the one with the backup
+                prompt: 'select_account'
+            },
+            tokenUrl: SIGN_IN + 'token',
+            tokenParams: { client_id: config.clientId, scope: SCOPE }
+        }), {
             name: 'OneDrive',
             account: 'Microsoft-account',
-            staysOnPage: false,
             versionsKept: Infinity,
+            // Microsoft offers a page no way to do this
             disconnectNote: 'De toestemming voor Vrij Loon kunt u intrekken in de instellingen van uw Microsoft-account.',
 
-            available: redirect.available,
-            prepare: function() {},
-            // Without select_account, Microsoft takes the account that the browser is signed in to, which may not be the one with the backup
-            signIn: function() {
-                return redirect.begin(SIGN_IN + 'authorize', { client_id: config.clientId, scope: SCOPE, response_mode: 'query', prompt: 'select_account' });
-            },
-            completeSignIn: function() {
-                return redirect.complete().then(function(grant) { return grant && requestAccess(grant); });
-            },
-            refresh: function(refreshToken) {
-                return requestAccess({ grant_type: 'refresh_token', refresh_token: refreshToken });
-            },
             download: function(token, path) {
                 return getFile(token, path || sync.BACKUP_NAME).then(function(file) {
                     return file && readFile(file).then(function(text) { return { text: text, rev: revOf(file) }; });
@@ -239,9 +224,7 @@
             },
             versions: function(token, path) {
                 return Promise.resolve(copies.filter(function(copy) { return dayOf(copy.path) === dayOf(path); }));
-            },
-            // Microsoft offers a page no way to do this
-            revoke: function() { return Promise.resolve(); }
-        };
+            }
+        });
     };
 }(window));

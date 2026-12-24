@@ -8,7 +8,6 @@
         KEYS = 'vrij-loon-dropbox', // named after the first service, but holds the keys of all
         MIN_PASSWORD_LENGTH = 8,
         SAVE_DELAY = 1000,
-        RENEWAL_PATIENCE = 10000,
         LIST_PAGE = 25;
 
     // The key is in IndexedDB, which unlike localStorage can hold it without making it readable
@@ -40,7 +39,7 @@
         return withKeys('readwrite', function(keys) { return keys.put(key, keyName(id)); }).then(function() { return key; });
     }
 
-    // The state of the connection to a service: { account, token, expiresAt, refreshToken, rev, fingerprint, savedAt }, or null when not connected.
+    // The state of the connection to a service: { token, expiresAt, refreshToken, rev, fingerprint, savedAt }, or null when not connected.
     // Read anew each time, since another tab may have changed it
     function stateName(id) {
         return 'vrij-loon.' + id;
@@ -55,15 +54,21 @@
     function storeState(id, state) {
         window.localStorage.setItem(stateName(id), JSON.stringify(state));
     }
-    // For a short time there was one connection at a time, of which the state named the service
+    // For a short time there was one connection at a time, of which the state named the service. And Google's had the user's e-mail address
     function moveOldState() {
-        var state = loadState('dropbox');
-        if(!state || !state.service) return;
+        var state = loadState('dropbox'), google;
 
-        var id = state.service;
-        delete state.service;
-        window.localStorage.removeItem(stateName('dropbox'));
-        storeState(id, state);
+        if(state && state.service) {
+            var id = state.service;
+            delete state.service;
+            window.localStorage.removeItem(stateName('dropbox'));
+            storeState(id, state);
+        }
+        google = loadState('google');
+        if(google && google.account) {
+            delete google.account;
+            storeState('google', google);
+        }
     }
     function isSignedIn(state) {
         return !!state && !!state.token && state.expiresAt > Date.now();
@@ -81,7 +86,7 @@
     // page: menu and bar, the elements of this service; inTurn(action), which waits until no other service asks the user something;
     // restored(), called after the data was replaced; and isAlone(), whether no other service is connected
     function syncWith(app, id, service, page) {
-        var busy = false, pending = null, delay, renewing = false, renewalFailed = false;
+        var busy = false, pending = null, delay;
 
         function connection() {
             return loadState(id);
@@ -120,11 +125,9 @@
             show(savedAt ? 'Laatste backup: ' + formatDate(savedAt) : 'Nog geen gegevens om te bewaren');
         }
         function showExpired(changed) {
-            service.prepare();
             show('Aanmelding bij ' + service.name + ' verlopen', changed && 'De backup in ' + service.name + ' is niet bijgewerkt: de aanmelding is verlopen.', 'Verbind opnieuw', signIn);
         }
         function showPermissionNeeded() {
-            service.prepare();
             show('Toestemming van ' + service.name + ' nodig', 'Vrij Loon heeft nog een toestemming van ' + service.name + ' nodig.', 'Verbind opnieuw', signIn);
         }
         function showQuestion(text, button) {
@@ -508,6 +511,12 @@
 
         function attempt(options) {
             return step(options).catch(function(e) {
+                var state = connection();
+                if(e.kind != 'signin' || !isSignedIn(state) || !state.refreshToken) throw e;
+                // The service refuses the token before its time, which does not mean that the refresh token has ended too
+                updateState({ token: null });
+                return step(options);
+            }).catch(function(e) {
                 if(e.kind != 'conflict') throw e;
                 return step({ check: true, ask: options.ask });
             }).catch(function(e) {
@@ -547,48 +556,15 @@
         }
 
         function connect(access) {
-            renewing = renewalFailed = false;
             storeState(id, $.extend(connection(), {
-                account: access.account,
-                refreshToken: access.refreshToken,
+                refreshToken: access.refreshToken, // if undefined, the one that is there stays
                 token: access.token,
                 expiresAt: Date.now() + (access.expiresIn - 60) * 1000 // so that it does not expire during an upload
             }));
         }
 
         function signIn() {
-            service.signIn((connection() || {}).account).then(function(access) {
-                connect(access);
-                sync({ check: true, ask: true });
-            }).catch(function(e) {
-                // Loading the script of the service can take so long that the browser no longer sees the click
-                if(e.kind == 'popup') show('', e.message, 'Verbind met ' + service.name, signIn);
-                else showSignInFailure(e);
-            });
-        }
-
-        // Renews an expired sign-in along with a change by the user, since the browser allows a window only shortly after a click.
-        // If that fails, it is left to the button in the bar, so that no window appears at each change.
-        // Returns whether the renewal is under way
-        function renew() {
-            var state = connection(), activation = window.navigator.userActivation;
-
-            if(renewing) return true;
-            if(!state || isSignedIn(state) || !service.staysOnPage || !state.account || renewalFailed || activation && !activation.isActive) return false;
-
-            renewing = true;
-            service.signIn(state.account).then(function(access) {
-                // The user may have disconnected in the meantime
-                renewing = false;
-                if(!connection()) return;
-                connect(access);
-                syncAfter(0, { check: true });
-            }).catch(function() {
-                renewing = false;
-                renewalFailed = true;
-                syncAfter(0, {});
-            });
-            return true;
+            service.signIn().catch(showSignInFailure);
         }
 
         // Resolves to whether the user has just come back from signing in
@@ -602,6 +578,15 @@
             });
         }
 
+        // The refresh token does not end by itself, so withdraw it even if the token has expired
+        function withdraw(state) {
+            return (isSignedIn(state) || !state.refreshToken ? Promise.resolve(state) : service.refresh(state.refreshToken)).then(function(access) {
+                return access.token && service.revoke(access.token);
+            }).catch(function(e) {
+                if(e.kind != 'signin') throw e; // otherwise it was withdrawn already
+            });
+        }
+
         function disconnect() {
             var state = connection();
             if(!state) return show();
@@ -609,7 +594,7 @@
             window.localStorage.removeItem(stateName(id));
             Promise.all([
                 withKeys('readwrite', function(keys) { return page.isAlone() ? keys.clear() : keys.delete(keyName(id)); }),
-                isSignedIn(state) && service.revoke(state.token)
+                service.revoke && withdraw(state)
             ]).then(function() {
                 app.notify(service.name + ' ontkoppeld', 'De backups blijven in uw ' + service.name + ' staan tot u ze verwijdert. ' + (service.disconnectNote || ''), 'success');
             }).catch(function(e) {
@@ -643,10 +628,9 @@
         });
 
         return {
-            // After each change of the data. Waits a moment, since changes can follow each other closely.
-            // During a renewal it waits longer, after which the bar tells that the sign-in has expired
+            // After each change of the data. Waits a moment, since changes can follow each other closely
             changed: function() {
-                syncAfter(renew() ? RENEWAL_PATIENCE : SAVE_DELAY, {});
+                syncAfter(SAVE_DELAY, {});
             }
         };
     }

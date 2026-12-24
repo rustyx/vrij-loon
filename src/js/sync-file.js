@@ -8,7 +8,7 @@
         ITERATIONS = 600000,
         subtle = window.crypto && window.crypto.subtle;
 
-    // kind: 'signin', 'popup', 'permission', 'conflict', 'network', 'password', 'file' or 'service'. The user sees the message
+    // kind: 'signin', 'permission', 'conflict', 'network', 'password', 'file' or 'service'. The user sees the message
     function failure(kind, message) {
         var e = new Error(message);
         e.kind = kind;

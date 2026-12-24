@@ -134,7 +134,7 @@ test('the sign-in asks for the app\'s own folder only, and is refreshed without 
     globalThis.location = { pathname: '/x/', search: '?state=dropbox.x&code=c' };
     assert.equal(await service().completeSignIn(), null);
     globalThis.location = { pathname: '/x/', search: '?' + new URLSearchParams({ state: p.get('state'), code: 'c' }) };
-    const access = { token: 'a', expiresIn: 3600, refreshToken: 'r' };
+    const access = { token: 'a', expiresIn: 3600, refreshToken: 'r', scope: undefined };
     assert.deepEqual(await service().completeSignIn(), access);
     assert.deepEqual([body.grant_type, body.code, body.redirect_uri, body.client_secret], ['authorization_code', 'c', URI, undefined]);
     assert.deepEqual(await service().refresh('old'), access);

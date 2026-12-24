@@ -5,12 +5,13 @@
 //   - An upload cannot demand that the file is still the known version, so upload() looks just before it. Should another browser
 //     save in between, then that one finds a newer backup the next time, and its data is still in the copy of the day.
 //   - Only versions that are marked 'keep forever' can be downloaded, at most 200 of a file.
+//
+// Google gives access only to who knows the client secret, which a page cannot keep. So a script on the website adds it: tokenUrl.
 ;(function(window) {
     "use strict";
 
     var sync = window.VrijLoonSync,
         failure = sync.failure,
-        SCRIPT = 'https://accounts.google.com/gsi/client',
         SCOPE = 'https://www.googleapis.com/auth/drive.file',
         FILES = 'https://www.googleapis.com/drive/v3/files',
         UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files',
@@ -106,52 +107,28 @@
         })[0];
     }
 
-    // config: clientId of the web application at Google
+    // config: clientId of the web application at Google; redirectUri, the address of the page that is registered there;
+    // and tokenUrl, the address of the script, which may be relative to the page
     sync.services.google = function(config) {
         if(!config || !/^[\w-]+\.apps\.googleusercontent\.com$/.test(config.clientId)) {
             throw new Error('google.clientId is geen client-ID van Google');
         }
 
-        var loading = null, made = [];
+        var made = [], access = sync.redirect('google', config, {
+            name: 'Google',
+            signInUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+            signInParams: {
+                client_id: config.clientId,
+                scope: SCOPE,
+                access_type: 'offline',
+                // Without consent, Google gives a refresh token only the first time that the user signs in
+                prompt: 'consent select_account'
+            },
+            tokenUrl: config.tokenUrl
+        });
 
-        // Google's own script, the only way to sign in without a server
-        function loadScript() {
-            loading = loading || new Promise(function(resolve, reject) {
-                var script = window.document.createElement('script');
-                script.src = SCRIPT;
-                script.onload = resolve;
-                script.onerror = function() {
-                    loading = null;
-                    script.remove();
-                    reject(failure('network', 'Het aanmeldscript van Google kan niet worden geladen'));
-                };
-                window.document.head.appendChild(script);
-            });
-            return loading;
-        }
-
-        // Opens a window of Google. The browser allows that only shortly after a click
-        function requestAccess(account) {
-            return new Promise(function(resolve, reject) {
-                window.google.accounts.oauth2.initTokenClient({
-                    client_id: config.clientId,
-                    scope: SCOPE,
-                    prompt: account ? '' : 'select_account',
-                    login_hint: account,
-                    callback: function(answer) {
-                        if(answer.error == 'access_denied') return reject(failure('service', 'U hebt geen toestemming gegeven.'));
-                        if(answer.error) return reject(failure('service', answer.error_description || answer.error));
-                        if(!answer.access_token || !(answer.expires_in > 0)) return reject(failure('service', 'Google gaf een onverwacht antwoord op de aanmelding.'));
-                        // The user can sign in and yet refuse the access
-                        if(String(answer.scope).split(' ').indexOf(SCOPE) < 0) return reject(failure('service', 'U hebt geen toestemming gegeven voor Google Drive.'));
-                        resolve({ token: answer.access_token, expiresIn: Number(answer.expires_in) });
-                    },
-                    error_callback: function(e) {
-                        if(e.type == 'popup_failed_to_open') return reject(failure('popup', 'De browser hield het venster van Google tegen.'));
-                        reject(failure('service', e.type == 'popup_closed' ? 'Het venster van Google is gesloten.' : e.message || 'Google gaf een onbekende fout.'));
-                    }
-                }).requestAccessToken();
-            });
+        if(!config.tokenUrl || new URL(config.tokenUrl, config.redirectUri).origin !== new URL(config.redirectUri).origin) {
+            throw new Error('google.tokenUrl is geen adres op deze website');
         }
 
         // The files and folders of the app, oldest first.
@@ -204,30 +181,21 @@
             });
         }
 
-        return {
+        return Object.assign({}, access, {
             name: 'Google Drive',
             account: 'Google-account',
             versionsKept: Infinity,
-            staysOnPage: true,
+            // Google can only withdraw the access of all browsers together, after which the app may never see its earlier files again,
+            // even if the user allows it anew. So that is left to the user
             disconnectNote: 'Vrij Loon staat nog bij de verbonden apps van uw Google-account. Trekt u de toegang daar in, dan kan Vrij Loon deze backups mogelijk niet meer openen.',
 
-            available: function() { return true; },
-            prepare: function() {
-                loadScript().catch(function() { /* signIn tries again and tells the user */ });
-            },
-            // account: the e-mail address used before, so that the user need not choose it again
-            signIn: function(account) {
-                return loadScript().then(function() {
-                    return requestAccess(account);
-                }).then(function(access) {
-                    return requestJson(access.token, 'https://www.googleapis.com/drive/v3/about', { fields: 'user(emailAddress)' }).then(function(about) {
-                        return Object.assign(access, { account: about.user && about.user.emailAddress });
-                    }, function() {
-                        return access; // only the convenience is lost
-                    });
+            completeSignIn: function() {
+                return access.completeSignIn().then(function(answer) {
+                    // The user can sign in and yet refuse the access
+                    if(answer && String(answer.scope).split(' ').indexOf(SCOPE) < 0) throw failure('service', 'U hebt geen toestemming gegeven voor Google Drive.');
+                    return answer;
                 });
             },
-            completeSignIn: function() { return Promise.resolve(null); },
             download: function(token, path, rev) {
                 if(path) {
                     return readFile(token, path).then(function(text) { return { text: text, rev: null }; }, function(e) {
@@ -296,10 +264,7 @@
                         return new Date(b.created) - new Date(a.created);
                     });
                 });
-            },
-            // Google can only withdraw the access of all browsers together, after which the app may never see its earlier files again,
-            // even if the user allows it anew. So that is left to the user
-            revoke: function() { return Promise.resolve(); }
-        };
+            }
+        });
     };
 }(window));

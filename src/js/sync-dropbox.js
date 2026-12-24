@@ -1,12 +1,11 @@
 // The backup in the user's own Dropbox, in the folder of the app.
 //
-// Every service has a name, the name of its account, versionsKept (how long, in ms) and staysOnPage (whether signIn does not
-// leave the page, so that an expired sign-in can be renewed along with a change). And the same functions:
+// Every service has a name, the name of its account and versionsKept (how long, in ms). And the same functions:
 //   available()                          whether it can be used at this address
-//   prepare()                            called when the user will probably sign in soon
-//   signIn(account)                      resolves to { token, expiresIn, account, refreshToken }, unless it leaves the page
-//   refresh(refreshToken)                the same, without the user. Only for a service that gives a refreshToken
-//   completeSignIn()                     the same after a return to the page, or null if the user did not just sign in
+//   signIn()                             leaves the page
+//   completeSignIn()                     after the return to the page: { token, expiresIn, refreshToken }, or null if the user did not
+//                                        just sign in
+//   refresh(refreshToken)                the same, without the user. Without a new refreshToken the old one stays valid
 //   download(token, path, rev)           { text, rev }, or null if there is no such file. Without a path the current backup;
 //                                        rev is then the version this browser knows, if any
 //   upload(token, text, created, rev)    replaces only the version rev of the current backup and resolves to the new one;
@@ -15,7 +14,7 @@
 //   list(token)                          see arrangeBackups in sync-file.js
 //   versions(token, path)                the versions of a copy that can still be downloaded, newest first: { path, created }.
 //                                        The copy itself may be among them
-//   revoke(token)
+//   revoke(token)                        withdraws the access of this browser. Only for a service that can
 ;(function(window) {
     "use strict";
 
@@ -77,36 +76,22 @@
     // config: appKey of the app at Dropbox, and redirectUri, the address of the page that is registered there
     sync.services.dropbox = function(config) {
         if(!config || !/^[a-z0-9]+$/.test(config.appKey)) throw new Error('dropbox.appKey is geen app key van Dropbox');
-        var redirect = sync.redirect('dropbox', config);
 
-        return {
+        return Object.assign(sync.redirect('dropbox', config, {
+            name: 'Dropbox',
+            signInUrl: 'https://www.dropbox.com/oauth2/authorize',
+            signInParams: {
+                client_id: config.appKey,
+                token_access_type: 'offline', // with a refresh token
+                scope: 'files.metadata.read files.content.read files.content.write'
+            },
+            tokenUrl: 'https://api.dropboxapi.com/oauth2/token',
+            tokenParams: { client_id: config.appKey }
+        }), {
             name: 'Dropbox',
             account: 'Dropbox-account',
-            staysOnPage: false,
             versionsKept: 30 * 24 * 60 * 60 * 1000, // on the smaller plans
 
-            available: redirect.available,
-            prepare: function() {},
-            signIn: function() {
-                return redirect.begin('https://www.dropbox.com/oauth2/authorize', {
-                    client_id: config.appKey,
-                    token_access_type: 'online',
-                    scope: 'files.metadata.read files.content.read files.content.write'
-                });
-            },
-            completeSignIn: function() {
-                return redirect.complete().then(function(grant) {
-                    return grant && request('https://api.dropboxapi.com/oauth2/token', {
-                        method: 'POST',
-                        body: new URLSearchParams(Object.assign(grant, { client_id: config.appKey }))
-                    }).then(function(response) {
-                        return response.ok ? response.json() : throwFailure(response);
-                    }).then(function(answer) {
-                        if(!answer.access_token || !(answer.expires_in > 0)) throw failure('service', 'Dropbox gaf een onverwacht antwoord op de aanmelding');
-                        return { token: answer.access_token, expiresIn: answer.expires_in };
-                    });
-                });
-            },
             download: function(token, path) {
                 return request('https://content.dropboxapi.com/2/files/download', {
                     method: 'POST',
@@ -174,9 +159,10 @@
                     return versions.map(function(version) { return { path: 'rev:' + version.rev, created: version.client_modified }; });
                 });
             },
+            // Withdraws the refresh token that belongs to it as well
             revoke: function(token) {
                 return request('https://api.dropboxapi.com/2/auth/token/revoke', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } });
             }
-        };
+        });
     };
 }(window));
