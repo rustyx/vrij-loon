@@ -23,7 +23,7 @@
         return format_number(number)
     });
 
-    var API, beschikbareJaren, laatsteJaar, gekozenJaar, dropbox,
+    var API, beschikbareJaren, laatsteJaar, gekozenJaar, sync,
         db = { werkgever: null, werknemer: null, inkomstenverhouding: null, loonuitdraai: null };
 
     var maanden = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
@@ -497,7 +497,7 @@
                 }
                 API.tekenMenu(type);
                 API.initDashboard();
-                if(dropbox) dropbox.changed();
+                if(sync) sync.changed();
 
                 var notification = API.notification(false, message, 'success', API.container.find('.sidebar'))
 
@@ -727,17 +727,10 @@
 
                 API.container.find('[data-config="privacyUrl"]').removeClass('hidden').find('a').attr('href', url.href);
             }
-            if(config.dropbox !== undefined) this.startDropbox(config.dropbox);
+            this.startSync(config);
         },
-        startDropbox: function(config) {
-            if(!$.isPlainObject(config) || !/^[a-z0-9]+$/.test(config.appKey)) throw new Error('dropbox.appKey is geen app key van Dropbox');
-            if(!/^(https:\/\/[^\/]+|http:\/\/localhost(:\d+)?)\/([^?#]*\/)?$/.test(config.redirectUri)) {
-                throw new Error('dropbox.redirectUri is geen https-adres dat eindigt op een /');
-            }
-            // Dropbox returns only to that address, and another address has data of its own
-            if(window.location.href.indexOf(config.redirectUri) !== 0 || !window.VrijLoonDropboxApi.supported) return;
-
-            dropbox = $.fn.vrijLoon.dropbox({
+        startSync: function(config) {
+            sync = $.fn.vrijLoon.sync({
                 container: API.container,
                 snapshot: function() {
                     var empty = true;
@@ -865,7 +858,7 @@
                                 }, 3000)
 
                                 API.redraw();
-                                if(dropbox) dropbox.changed();
+                                if(sync) sync.changed();
                             }
                         }).catch(function(e) {
                             API.notification('Backup terugzetten mislukt!', e.message, 'danger', API.container.find('.main'));

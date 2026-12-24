@@ -3,5 +3,8 @@
   "dropbox": {
     "appKey": "UW-APP-KEY",
     "redirectUri": "https://www.example.com/vrij-loon/"
+  },
+  "google": {
+    "clientId": "UW-CLIENT-ID.apps.googleusercontent.com"
   }
 }

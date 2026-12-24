@@ -59,22 +59,22 @@ body {
     margin: 3px 20px;
 }
 
-.dropbox-menu > li {
+.sync-menu > li {
     padding: 3px 20px;
     white-space: nowrap;
 }
 
-.dropbox-menu > li > a {
+.sync-menu > li > a {
     color: inherit;
 }
 
-.dropbox-list {
+.sync-list {
     max-height: 55vh;
     margin-bottom: 10px;
     overflow-y: auto;
 }
 
-.dropbox-versions {
+.sync-versions {
     margin: 0 0 10px 20px;
 }
 

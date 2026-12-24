@@ -8,7 +8,7 @@
 - [Waar worden mijn gegevens opgeslagen?](#database)
 - [Hoe veilig zijn de opgeslagen gegevens?](#veilig)
 - [Hoe maak ik een backup?](#backup)
-- [Hoe werkt de backup naar Dropbox?](#dropbox)
+- [Hoe werkt de backup naar Dropbox of Google Drive?](#online-backup)
 - [Wat is mijn loonheffingennummer?](#loonnummer)
 - [Wat is een inkomstenverhouding?](#inkverh)
 - [Hoe doe ik aangifte bij de Belastingdienst?](#aangifte)
@@ -51,13 +51,15 @@ Instellingen voor uw eigen website zet u in een bestand `config.json` naast `vri
 
 Met `dropbox` kunnen gebruikers een versleutelde backup in hun eigen Dropbox bewaren. Maak daarvoor in de App Console van Dropbox een app met toegang tot 'App folder', geef die de rechten `files.metadata.read`, `files.content.read` en `files.content.write`, sta 'public clients' (PKCE) toe en registreer het https-adres van de map met `vrij-loon.html` als redirect URI, met een `/` aan het eind. Zet de app key in `appKey` en precies datzelfde adres in `redirectUri`. Het app secret is niet nodig.
 
+Met `google` kan dat ook in Google Drive. Zet daarvoor in een project in de Google Cloud Console de Google Drive API aan, voeg bij 'Data access' de scope `.../auth/drive.file` toe en maak een OAuth-client van het type 'Web application' met het adres van uw website, zonder map en zonder `/` aan het eind, als 'Authorized JavaScript origin'. Zet de client-ID in `clientId`. Het client secret is niet nodig. Publiceer de app bij 'Audience', anders kunnen alleen de testgebruikers die u daar opgeeft zich aanmelden.
+
 Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de Help-pagina in `src/vrij-loon.html`. Tekst die alleen in de README moet staan, krijgt daar `class="hidden"`. Met `grunt readme` werkt u alleen de README bij.
 
 <a name="database"></a>
 
 ### Waar worden mijn gegevens opgeslagen?
 
-Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer. Alleen als u zelf een [backup naar Dropbox](#dropbox) instelt, gaat er een versleutelde kopie naar uw eigen Dropbox.
+Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer. Alleen als u zelf een [backup naar Dropbox of Google Drive](#online-backup) instelt, gaat er een versleutelde kopie naar uw eigen Dropbox of Google Drive.
 
 <a name="veilig"></a>
 
@@ -79,20 +81,22 @@ Om een database terug te zetten klikt u weer op 'Backup' en vervolgens klikt u o
 **Let op!**  
 Het wordt ten zeerste aangeraden om aan het eind van elke sessie een backup te maken van de gegevens. Zie ook [Hoe veilig zijn de opgeslagen gegevens?](#veilig).
 
-<a name="dropbox"></a>
+<a name="online-backup"></a>
 
-### Hoe werkt de backup naar Dropbox?
+### Hoe werkt de backup naar Dropbox of Google Drive?
 
-Niet elke website met Vrij Loon biedt dit aan. Zo ja, dan staat in het menu 'Backup' ook 'Verbind met Dropbox'. Vrij Loon krijgt alleen toegang tot een eigen map in uw Dropbox en bewaart daar na elke wijziging een backup.
+Niet elke website met Vrij Loon biedt dit aan. Zo ja, dan staat in het menu 'Backup' ook 'Verbind met Dropbox', 'Verbind met Google Drive' of beide. U kunt ze ook allebei gebruiken; dan gaat elke wijziging naar allebei. Vrij Loon bewaart dan na elke wijziging een backup: bij Dropbox in een eigen map onder 'Apps', bij Google Drive in de map 'Vrij Loon'. Bij uw andere bestanden kan Vrij Loon niet.
 
 De backup wordt in uw browser versleuteld met een wachtwoord dat u bij het verbinden kiest. Uw browser onthoudt de sleutel, niet het wachtwoord. U hebt het wachtwoord weer nodig op een andere computer, in een andere browser of nadat u de gegevens van uw browser hebt gewist.
 
-Van elke dag waarop u iets wijzigt, blijft een backup bewaard. Met 'Terugzetten uit Dropbox' kiest u er een. Van de laatste 30 dagen kunt u ook elke tussentijdse backup kiezen; hoelang Dropbox die bewaart, hangt af van uw abonnement. Staan de gegevens in uw browser op dat moment nog niet in Dropbox, dan worden ze eerst bewaard. Een eerdere backup houdt het wachtwoord waarmee die is gemaakt, ook als u het later wijzigt. Vrij Loon verwijdert geen backups; dat kunt u zelf doen in Dropbox.
+Van elke dag waarop u iets wijzigt, blijft een backup bewaard. Met 'Terugzetten uit Dropbox' of 'Terugzetten uit Google Drive' kiest u er een. U kunt ook elke tussentijdse backup kiezen: bij Dropbox die van de laatste 30 dagen, afhankelijk van uw abonnement, en bij Google Drive tot 200 per dag, zonder einddatum. Staan de gegevens in uw browser op dat moment nog niet in de backup, dan worden ze eerst bewaard. Verbindt u een tweede dienst, dan krijgt de backup daar hetzelfde wachtwoord, tenzij er al een backup met een ander wachtwoord staat. Daarna kunt u het per dienst wijzigen. Een eerdere backup houdt het wachtwoord waarmee die is gemaakt, ook als u het later wijzigt. Vrij Loon verwijdert geen backups; dat kunt u zelf doen in Dropbox of Google Drive.
 
-De aanmelding bij Dropbox verloopt na enkele uren. U kunt dan gewoon doorwerken; een balk bovenaan meldt dat de backup niet is bijgewerkt en laat u opnieuw verbinden. Is de backup intussen vanaf een andere computer gewijzigd, dan kiest u zelf welke gegevens u houdt. Vrij Loon voegt ze niet samen.
+De aanmelding verloopt bij Dropbox na enkele uren en bij Google na een uur. U kunt dan gewoon doorwerken. Bij Google verschijnt bij de volgende wijziging even een venster, dat de aanmelding vernieuwt en meestal vanzelf weer sluit. Lukt dat niet, en altijd bij Dropbox, dan meldt een balk bovenaan dat de backup niet is bijgewerkt en laat die u opnieuw verbinden. Is de backup intussen vanaf een andere computer gewijzigd, dan kiest u zelf welke gegevens u houdt. Vrij Loon voegt ze niet samen.
+
+Trek de toegang van Vrij Loon in uw Google-account niet in zolang u de backups in Google Drive nog nodig hebt. Vrij Loon kan ze daarna mogelijk niet meer openen, ook niet als u opnieuw verbinding maakt.
 
 **Let op!**  
-Niemand kan het wachtwoord herstellen. Bent u het kwijt en zijn ook de gegevens in uw browser weg, dan is de backup in Dropbox onbruikbaar. Het zipbestand van 'Download Database' is niet versleuteld en heeft geen wachtwoord.
+Niemand kan het wachtwoord herstellen. Bent u het kwijt en zijn ook de gegevens in uw browser weg, dan is de backup onbruikbaar. Het zipbestand van 'Download Database' is niet versleuteld en heeft geen wachtwoord.
 
 <a name="loonnummer"></a>
 
