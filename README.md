@@ -27,7 +27,16 @@ Vooralsnog wordt eigenlijk alleen een DGA-loon zonder werknemersverzekeringen en
 
 ### Hoe werkt Vrij Loon, wat moet ik doen?
 
-Download het bestand `vrij-loon.single.html` uit de map `dist` of van de laatste release en bewaar het op uw computer. Dubbelklik vervolgens op dit html-bestand om Vrij Loon te starten.
+**Vrij Loon draait volledig in uw browser.** Uw gegevens blijven op uw eigen computer en gaan **nooit** naar een website. Alleen als u dat zelf instelt, gaat er een [versleutelde backup](#online-backup) naar uw eigen Dropbox, Google Drive of OneDrive.
+
+<img src="docs/gegevens.png" width="620" alt="U werkt met Vrij Loon in de browser op uw eigen computer, waar ook uw gegevens staan. Alleen een optionele, versleutelde backup gaat naar Dropbox, Google Drive of OneDrive.">
+
+U kunt Vrij Loon op twee manieren gebruiken:  
+- **Als los bestand:** download `vrij-loon.single.html` uit de map `dist` en dubbelklik erop. Dit werkt ook zonder internet.  
+- **Via een website** met Vrij Loon: u hoeft niets te downloaden en kunt, als de website dat aanbiedt, automatisch een online backup maken.  
+Wij houden de laatste versie van Vrij Loon op onze [website](https://rustyx.org/vrij-loon/) beschikbaar. Uw gegevens gaan nooit naar deze website.
+
+Beide bewaren uw gegevens in uw browser, maar los van elkaar. Overstappen kan met een [backup](#backup).
 
 Volg de volgende stappen:  
 - Stap 1: Voeg een werkgever toe  
@@ -63,7 +72,7 @@ Pas `README.md` niet rechtstreeks aan: `grunt build` maakt dit bestand van de He
 
 ### Waar worden mijn gegevens opgeslagen?
 
-Deze app functioneert als een op zichzelf staande html-pagina; er worden dan ook geen gegevens verstuurd of ergens anders opgeslagen dan op uw eigen computer. Alleen als u zelf een [backup naar Dropbox, Google Drive of OneDrive](#online-backup) instelt, gaat er een versleutelde kopie naar uw eigen account daar.
+In uw browser, op uw eigen computer, en nooit op een website, ook niet op die waar u Vrij Loon opent. Alleen als u zelf een [backup naar Dropbox, Google Drive of OneDrive](#online-backup) instelt, gaat er een versleutelde kopie naar uw eigen account daar.
 
 <a name="veilig"></a>
 
